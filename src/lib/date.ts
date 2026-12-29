@@ -22,6 +22,14 @@ export function shortDay(k: string, today = dayKey()) {
   const d = fromKey(k)
   return `${DOW[(d.getDay() + 6) % 7]}, ${d.getDate()}. ${d.getMonth() + 1}.${k.slice(0, 4) !== today.slice(0, 4) ? ' ' + d.getFullYear() : ''}`
 }
+/** Dopolnjena leta na dani dan. */
+export const ageOn = (born: string, today = dayKey()) => +today.slice(0, 4) - +born.slice(0, 4) - (today.slice(5) < born.slice(5) ? 1 : 0)
+/** Veljaven pretekli datum iz vpisanega dneva, meseca in leta. */
+export function bornKey(d: string, m: string, y: string, today = dayKey()) {
+  if (!/^\d{4}$/.test(y) || +y < 1900 || !+d || !+m || +m > 12) return undefined
+  const k = `${y}-${p2(+m)}-${p2(+d)}`
+  return dayKey(fromKey(k)) === k && k <= today ? k : undefined
+}
 export const clock = (t: number) => { const d = new Date(t); return `${d.getHours()}:${p2(d.getMinutes())}` }
 /** 95 → 1:35, 3700 → 1:01:40 */
 export function mmss(s: number) {

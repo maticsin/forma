@@ -11,8 +11,9 @@ import { active, go, toast, useStore, workoutOpen } from '../lib/store'
 import { startTemplate, startWorkout } from '../lib/workout'
 import type { Day, Template, Workout } from '../types'
 import { Barbell, MacroCols } from '../ui/barbell'
-import { Icon, IconBtn, NumIn, Sheet, TextSheet } from '../ui/kit'
+import { Avatar, Icon, NumIn, Sheet, TextSheet } from '../ui/kit'
 import { Water } from './food'
+import { useDrift } from './profile'
 
 export function nextTemplate(ts: Template[], ws: Workout[]): Template | undefined {
   if (!ts.length) return undefined
@@ -25,11 +26,11 @@ export function TodayPage({ day = dayKey() }: { day?: string }) {
   const lib = useLib(), a = useStore(active), goals = useKV('goals'), s = useKV('settings'), today = dayKey()
   const es = useLiveQuery(() => db.entries.where('day').equals(day).toArray(), [day]), ts = useLiveQuery(() => db.templates.orderBy('order').toArray(), []), week = range(weekStart(day), 7)
   const eaten = useLiveQuery(async () => new Set((await db.entries.where('day').between(week[0], week[6], true, true).toArray()).map(e => e.day)), [week[0]])
-  const [kg, setKg] = useState(false)
+  const [kg, setKg] = useState(false), { p, drift } = useDrift()
   const w0 = useLiveQuery(() => db.measures.where('[type+day]').between(['weight', ''], ['weight', day], true, true).last().then(x => x ?? null), [day])
   if (!goals || !s || !es || !ts) return <div className="page" />
   const m = sumM(es), left = goals.kcal - m[0], done = lib.workouts.filter(w => w.day === day), nxt = nextTemplate(ts, lib.workouts), d = fromKey(day), ml = mealNow()
-  return <div className="page"><div className="head"><h1>{relDay(day)}<span className="t2" style={{ font: '450 14.5px/1.3 -apple-system, system-ui, sans-serif', letterSpacing: 0 }}>{dowLong(day)}, {d.getDate()}. {MONTHS[d.getMonth()]}</span></h1><IconBtn n="gear" label="Nastavitve" onClick={() => go('nastavitve')} /></div>
+  return <div className="page"><div className="head"><h1>{relDay(day)}<span className="t2" style={{ font: '450 14.5px/1.3 -apple-system, system-ui, sans-serif', letterSpacing: 0 }}>{dowLong(day)}, {d.getDate()}. {MONTHS[d.getMonth()]}</span></h1><button className="icb" style={{ position: 'relative' }} aria-label={drift ? 'Profil, na voljo je nov izračun ciljev' : 'Profil'} onClick={() => go('profil')}><Avatar name={p?.name} />{drift && <i className="pip" />}</button></div>
     <div className="days">{week.map((k, i) => { const w = lib.workouts.some(x => x.day === k); return <button key={k} aria-pressed={k === day} disabled={k > today} onClick={() => go(k === today ? 'danes' : 'danes/' + k, true)} aria-label={`${relDay(k)}${w ? ', trening' : ''}${eaten?.has(k) ? ', prehrana zabeležena' : ''}`}><span>{DOW[i]}</span><b>{fromKey(k).getDate()}</b><span style={{ display: 'flex', gap: 3, height: 6 }}>{w && <i className="k1" />}{eaten?.has(k) && <i className="g1" />}</span></button> })}</div>
 
     <section className="card" aria-label="Prehrana"><button style={{ width: '100%' }} onClick={() => go(day === today ? 'prehrana' : 'prehrana/' + day)}><span style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}><span className="big">{int(Math.abs(left))}</span><span className="g">{left >= 0 ? 'kcal ostane' : <span className="neg b">kcal čez cilj</span>}</span></span><Barbell m={m} g={goals} /><MacroCols m={m} g={goals} /></button>

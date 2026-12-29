@@ -5,6 +5,7 @@ import { back } from '../lib/store'
 
 const P: Record<string, string> = {
   del: 'M9 5.5h12v13H9L3 12zM12 9.5l5 5M17 9.5l-5 5',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-4 3.6-6 7.5-6s6.7 2 7.5 6',
   today: 'M4 10.5 12 4l8 6.5V20H4zM9.5 20v-6h5v6', lift: 'M2.5 12h19M6 7v10M18 7v10M3.5 9.5v5M20.5 9.5v5', food: 'M7 3v7a2.5 2.5 0 0 0 5 0V3M9.5 12.5V21M17 3c-2 1.5-2.5 4-2.5 7H17zM17 10v11',
   chart: 'M4 19.5h16M6 15l4-5 3.5 3L19 6', plus: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6 6 18', check: 'M5 12.5 10 17.5 19.5 7', back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', down: 'M5 9l7 7 7-7',
   more: 'M5 12h.01M12 12h.01M19 12h.01', gear: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 4.8v4.4M8 14.8v4.4', search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20',
@@ -51,6 +52,7 @@ export const Switch = ({ on, set, label }: { on: boolean; set: (v: boolean) => v
 export function Seg<T extends string | number>({ v, set, opts, label }: { v: T; set: (v: T) => void; opts: [T, string][]; label: string }) {
   return <div className="seg" role="group" aria-label={label}>{opts.map(([k, n]) => <button key={k} aria-pressed={v === k} onClick={() => set(k)}>{n}</button>)}</div>
 }
+export const Avatar = ({ name, big }: { name?: string; big?: boolean }) => <span className={'ava' + (big ? ' big' : '')} aria-hidden>{name ? [...name.trim()][0].toUpperCase() : <Icon n="user" s={!big} />}</span>
 export const Gone = ({ text, to }: { text: string; to: string }) => <div className="page"><div className="head"><IconBtn n="back" label="Nazaj" onClick={() => back(to)} /></div><p className="empty">{text}</p></div>
 const inText = (v?: number) => (v === undefined ? '' : String(Math.round(v * 100) / 100).replace('.', ','))
 /** Vnos decimalnega števila z vejico; kliče set samo z veljavno vrednostjo ali undefined. */

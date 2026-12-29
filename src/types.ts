@@ -39,7 +39,15 @@ export interface Measure { id: string; day: string; type: string; v: number }
 export interface Habit { id: string; n: string }
 
 export interface Goals { kcal: number; p: number; c: number; f: number; water: number; weight?: number }
-export interface Profile { sex: 'm' | 'z'; age: number; height: number; weight: number; activity: number; rate: number }
+export interface Profile {
+  name?: string; sex: 'm' | 'z'
+  /** datum rojstva; age je samo še v starejših zapisih brez datuma */
+  born?: string; age?: number
+  height: number
+  /** teža ob zadnjem izračunu ciljev */
+  weight: number
+  activity: number; rate: number
+}
 export interface Settings {
   theme: 'auto' | 'light' | 'dark'; rest: number; warmRest: number; autoRest: boolean; sound: boolean; awake: boolean
   bar: number; plates: number[]; checkin: boolean; water: boolean; cup: number; onboarded: boolean; lastBackup?: number; /** opomnik za kopijo je odložen do */ snooze?: number

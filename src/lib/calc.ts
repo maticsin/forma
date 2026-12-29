@@ -1,4 +1,5 @@
 import type { Exercise, ExType, Goals, Macros, Profile, Workout, WItem, WSet } from '../types'
+import { addDays, ageOn, dayKey, weekStart } from './date'
 
 /* ---------- trening ---------- */
 /** Epley; nad 12 ponovitvami ocena ni več smiselna, zato jo omejimo. */
@@ -95,6 +96,20 @@ export function muscleSets(ws: Workout[], ex: (id: string) => Exercise | undefin
   return out
 }
 
+/** Zaporedni tedni z vsaj enim treningom; tekoči teden niza še ne prekine. */
+export function weekStreak(ws: Workout[], today = dayKey()) {
+  const has = new Set(ws.map(w => weekStart(w.day))), w0 = weekStart(today)
+  let n = 0
+  for (let k = has.has(w0) ? w0 : addDays(w0, -7); has.has(k); k = addDays(k, -7)) n++
+  return n
+}
+/** Najpogostejše vaje z utežjo: [vaja, kolikokrat]. */
+export function topLifts(ws: Workout[], type: (id: string) => ExType | undefined, n: number) {
+  const f = new Map<string, number>()
+  for (const w of ws) for (const i of w.items) f.set(i.ex, (f.get(i.ex) ?? 0) + 1)
+  return [...f].filter(([id]) => type(id) === 'W').sort((a, b) => b[1] - a[1]).slice(0, n)
+}
+
 /* ---------- prehrana ---------- */
 export const ZERO: Macros = [0, 0, 0, 0, 0, 0, 0, 0]
 export const addM = (a: Macros, b: Macros) => ZERO.map((_, i) => (a[i] ?? 0) + (b[i] ?? 0))
@@ -107,7 +122,10 @@ export const ACTIVITY = [
   { v: 1.6, n: 'Aktivno', d: '3–5 treningov ali veliko hoje' },
   { v: 1.8, n: 'Zelo aktivno', d: 'fizično delo ali trening skoraj vsak dan' },
 ]
-export const bmr = (p: Profile) => 10 * p.weight + 6.25 * p.height - 5 * p.age + (p.sex === 'm' ? 5 : -161)
+export const ageOf = (p: Partial<Profile>) => (p.born ? ageOn(p.born) : p.age)
+/** Ali je podatkov dovolj za izračun (od 14. leta). */
+export const complete = (p: Partial<Profile>): p is Profile => { const a = ageOf(p) ?? 0, h = p.height ?? 0, w = p.weight ?? 0; return !!p.sex && !!p.activity && p.rate !== undefined && a >= 14 && a < 100 && h >= 120 && h < 230 && w >= 35 && w < 300 }
+export const bmr = (p: Profile) => 10 * p.weight + 6.25 * p.height - 5 * (ageOf(p) ?? 0) + (p.sex === 'm' ? 5 : -161)
 /** Mifflin–St Jeor × aktivnost, 7700 kcal na kg. Spodnja meja prepreči prenizek cilj. */
 export function calcGoals(p: Profile): Goals & { tdee: number; floored: boolean } {
   const tdee = bmr(p) * p.activity
@@ -119,6 +137,14 @@ export function calcGoals(p: Profile): Goals & { tdee: number; floored: boolean 
   const prot = Math.round(ref * (p.rate < 0 ? 2 : 1.8))
   const fat = Math.round(Math.max((kcal * 0.27) / 9, ref * 0.7))
   return { kcal, p: prot, f: fat, c: Math.max(0, Math.round((kcal - prot * 4 - fat * 9) / 4)), water: roundTo(p.weight * 33, 250), tdee: roundTo(tdee, 10), floored: want < floor }
+}
+/** Nov izračun predlagamo, ko se glajena teža od zadnjega izračuna premakne za vsaj 2 kg in se cilj res spremeni. */
+export function goalDrift(p: Partial<Profile> | null, kcal: number, pts: { x: number; y: number }[]) {
+  if (!p || !complete(p) || !pts.length) return null
+  const diff = trend(pts).at(-1)!.y - p.weight
+  if (Math.abs(diff) < 2) return null
+  const next = calcGoals({ ...p, weight: pts.at(-1)!.y }).kcal
+  return Math.abs(next - kcal) < 50 ? null : { diff, next }
 }
 /** Eksponentno glajena teža, upošteva manjkajoče dni. */
 export function trend(pts: { x: number; y: number }[], tau = 7) {

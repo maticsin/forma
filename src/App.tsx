@@ -9,12 +9,13 @@ import { Icon } from './ui/kit'
 import { ActiveScreen, MiniBar, RestWatcher } from './screens/active'
 import { AddFoodPage, FoodPage, RecipePage } from './screens/food'
 import { ProgressPage } from './screens/progress'
-import { Plan, SettingsPage } from './screens/settings'
+import { Plan, ProfilePage } from './screens/profile'
+import { SettingsPage } from './screens/settings'
 import { TodayPage } from './screens/today'
 import { DocPage, TrainingPage, WorkoutPage } from './screens/training'
 
 const TABS: [string, string, string][] = [['danes', 'today', 'Danes'], ['trening', 'lift', 'Trening'], ['prehrana', 'food', 'Prehrana'], ['napredek', 'chart', 'Napredek']]
-const PARENT: Record<string, string> = { zapis: 'trening', dodaj: 'prehrana', recept: 'prehrana', nastavitve: 'danes' }
+const PARENT: Record<string, string> = { zapis: 'trening', dodaj: 'prehrana', recept: 'prehrana', nastavitve: 'danes', profil: 'danes' }
 
 function Toast() {
   const t = useStore(toastStore)
@@ -55,6 +56,7 @@ export function App() {
       case 'dodaj': return <AddFoodPage day={r1} meal={r2 as MealId} scan={r3 === 'skener'} />
       case 'recept': return <RecipePage id={r1} />
       case 'napredek': return <ProgressPage />
+      case 'profil': return <ProfilePage />
       case 'nastavitve': return <SettingsPage />
       case 'predloga': return <DocPage kind="template" id={r1} />
       case 'uredi': return <DocPage kind="workout" id={r1} />

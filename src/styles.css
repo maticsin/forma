@@ -188,3 +188,7 @@ ol.cues { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; cou
 .mbar { display: grid; grid-template-columns: 92px 1fr 34px; gap: 10px; align-items: center; font-size: 14.5px; padding: 5px 0; } .mbar .meter { margin: 0; height: 10px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition: none !important; } }
 @media (max-width: 350px) { .sg { grid-template-columns: 34px 1fr 64px 56px 40px; gap: 5px; } .tplg { grid-template-columns: 1fr; } }
+
+/* profil */
+.ava { width: 36px; height: 36px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font: 700 16px/1 var(--disp); flex: none; } .ava.big { width: 58px; height: 58px; font-size: 25px; background: var(--card2); }
+.pip { position: absolute; right: 3px; top: 3px; width: 11px; height: 11px; border-radius: 50%; background: var(--red); border: 2px solid var(--bg); }

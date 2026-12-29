@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, setKV, setMeasure, useKV } from '../db'
-import { muscleSets, records, sumM, trend } from '../lib/calc'
+import { muscleSets, records, sumM, topLifts, trend, weekStreak } from '../lib/calc'
 import { addDays, dayDiff, dayKey, fromKey, range, relDay, shortDay, weekStart } from '../lib/date'
 import { MUSCLES, useLib } from '../lib/exercises'
 import { int, num, plDays } from '../lib/fmt'
@@ -48,9 +48,7 @@ function Strength() {
   const lib = useLib(), [info, setInfo] = useState<string>(), ws = lib.workouts, today = dayKey(), w0 = weekStart(today), weeks = Array.from({ length: 12 }, (_, i) => addDays(w0, (i - 11) * 7)), [mw, setMw] = useState(0)
   const per = weeks.map(k => ws.filter(w => w.day >= k && w.day < addDays(k, 7)).length), wk = addDays(w0, -7 * mw)
   const ms = useMemo(() => muscleSets(ws.filter(w => w.day >= wk && w.day < addDays(wk, 7)), lib.get), [ws, wk, lib])
-  const freq = new Map<string, number>(); for (const w of ws) for (const i of w.items) freq.set(i.ex, (freq.get(i.ex) ?? 0) + 1)
-  const top = [...freq].filter(([id]) => lib.get(id)?.t === 'W').sort((a, b) => b[1] - a[1]).slice(0, 8)
-  const wset = new Set(ws.map(w => weekStart(w.day))); let streak = 0; for (let k = per[11] ? w0 : addDays(w0, -7); wset.has(k); k = addDays(k, -7)) streak++
+  const top = topLifts(ws, id => lib.get(id)?.t, 8), streak = weekStreak(ws, today)
   if (!ws.length) return <p className="card empty">Po prvem treningu se tu pokažejo redna vadba, serije po mišicah in moč pri glavnih vajah.</p>
   return <><div className="card"><h2>Treningi na teden</h2><p className="small mute" style={{ marginBottom: 6 }}>{streak > 1 ? `Vsak teden vsaj en trening, zapored: ${streak}` : 'Zadnjih 12 tednov'}</p><Chart bars title="Treningi na teden" pts={weeks.map((k, i) => ({ x: i, y: per[i], label: short(k) }))} color="var(--ink)" dec={0} /></div>
     <div className="card"><div style={{ display: 'flex', alignItems: 'center' }}><h2 className="g">Serije po mišicah<span className="t2" style={{ fontWeight: 420 }}>{mw ? `teden od ${short(wk)}` : 'ta teden'}</span></h2><IconBtn n="back" label="Prejšnji teden" onClick={() => setMw(mw + 1)} />{mw > 0 && <IconBtn n="next" label="Naslednji teden" onClick={() => setMw(mw - 1)} />}</div>

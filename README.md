@@ -29,7 +29,7 @@ Mapa `dist/` je navadna statična stran in deluje tudi v podmapi (npr. GitHub Pa
 2. V meniju ob naslovu strani tapni Deli, razširi seznam in izberi »Dodaj na začetni zaslon«.
 3. Aplikacijo odpiraj z ikone. Safari in nameščena aplikacija imata ločene podatke.
 
-Podatki so samo v telefonu, zato občasno naredi varnostno kopijo: Nastavitve → Varnostna kopija.
+Podatki so samo v telefonu, zato občasno naredi varnostno kopijo: Profil → Shrani varnostno kopijo.
 
 Omejitve spletne aplikacije na iPhonu: ne bere Apple Zdravja in ne opozori na konec počitka, kadar je zaslon zaklenjen (zato med treningom ostane prižgan).
 
