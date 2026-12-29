@@ -34,6 +34,8 @@ svg { display: block; }
 .page { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; padding: calc(var(--top) + 10px) var(--pad) 28px; }
 .tabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 6px calc(var(--bot) + 4px); background: var(--bar); border-top: 1px solid var(--line); }
 .tabs button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 0; color: var(--mute); font-size: 11px; font-weight: 500; min-height: 46px; border-radius: 10px; }
+/* med tipkanjem je na telefonu prostora malo, zato spodnjo vrstico skrije */
+@media (pointer: coarse) { :root:has(input:focus, textarea:focus) :is(.tabs, .mini) { display: none; } }
 .tabs button[aria-current] { color: var(--ink); font-weight: 650; }
 .tabs button[aria-current] .i { stroke-width: 2.5; }
 
@@ -76,7 +78,7 @@ button.row:active { background: var(--card2); }
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex: none; padding: 8px 14px; border-radius: 99px; background: var(--card); font-size: 14.5px; font-weight: 550; min-height: 38px; white-space: nowrap; }
 .chip[aria-pressed='true'] { background: var(--btn); color: var(--btn-ink); }
-.sheet .chip:not([aria-pressed='true']) { background: var(--card2); }
+.sheet .chip:not([aria-pressed='true']), .card .chip:not([aria-pressed='true']) { background: var(--card2); }
 .seg { display: flex; background: var(--card2); border-radius: 11px; padding: 3px; }
 .page > .seg { background: color-mix(in srgb, var(--steel) 32%, var(--bg)); margin-bottom: 12px; }
 .seg button { flex: 1; text-align: center; padding: 7px 4px; border-radius: 9px; font-size: 14.5px; font-weight: 550; min-height: 36px; }
@@ -160,7 +162,7 @@ textarea.inp { resize: vertical; min-height: 74px; display: block; }
 .restbar > b { flex: 1; text-align: center; font: 720 25px var(--disp); font-variant-numeric: tabular-nums; }
 .mini { display: flex; align-items: center; gap: 12px; padding: 9px 14px; background: var(--btn); color: var(--btn-ink); width: 100%; min-height: 54px; }
 .kp { background: var(--bar); border-top: 1px solid var(--line); padding: 8px 8px calc(var(--bot) + 8px); display: grid; grid-template-columns: repeat(3, 1fr) 1.15fr; gap: 6px; }
-.kp button { height: 47px; border-radius: 9px; background: var(--card); text-align: center; font: 600 22px var(--disp); display: grid; place-items: center; } .kp button:active { background: var(--steel); } .kp .f { background: var(--card2); font-size: 15px; } .kp .nx { background: var(--btn); color: var(--btn-ink); font-size: 16px; }
+.kp button { height: 47px; border-radius: 9px; background: var(--card); text-align: center; font: 600 22px var(--disp); display: grid; place-items: center; } .kp button:active { background: var(--steel); } .kp .f { background: color-mix(in srgb, var(--steel) 42%, var(--bar)); font-size: 15px; } .kp .nx { background: var(--btn); color: var(--btn-ink); font-size: 16px; }
 .pm { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .pm button { font-size: 20px; }
 
 .thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: #e6e8ea; flex: none; display: grid; place-items: center; color: #6b737b; font: 700 17px var(--disp); }

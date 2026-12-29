@@ -73,7 +73,7 @@ function Welcome() {
   return <div className="app"><div className="page" style={{ paddingTop: 'calc(var(--top) + 36px)' }}>
     {step === 0 ? <div className="stack" style={{ gap: 18, minHeight: '100%', alignContent: 'space-between' }}><div className="stack" style={{ gap: 14 }}><img src={`${import.meta.env.BASE_URL}icon-192.png`} width={72} height={72} alt="" style={{ borderRadius: 17 }} /><h1 style={{ fontSize: 36 }}>Trening in prehrana na enem mestu</h1>
       <p className="mute" style={{ fontSize: 17 }}>Neomejeno predlog, štetje kalorij s črtno kodo in spremljanje počutja. Brez računa in brez naročnine, podatki ostanejo v telefonu.</p>
-      {ios && <div className="card"><p className="b">Najprej jo dodaj na začetni zaslon</p><p className="t2" style={{ marginTop: 4 }}>V Safariju tapni Deli, nato Dodaj na začetni zaslon, in jo odpri od tam. Podatki v Safariju in v nameščeni aplikaciji so ločeni.</p></div>}</div>
+      {ios && <div className="card"><p className="b">Najprej jo dodaj na začetni zaslon</p><p className="t2" style={{ marginTop: 4 }}>V Safariju odpri meni ob naslovu strani, tapni Deli in izberi Dodaj na začetni zaslon (če ga ne vidiš, razširi seznam). Nato jo odpri z ikone. Podatki v Safariju in v nameščeni aplikaciji so ločeni.</p></div>}</div>
       <div className="stack"><button className="btn" onClick={() => setStep(1)}>Nastavi cilje</button><button className="btn on-bg" onClick={done}>Preskoči za zdaj</button></div></div>
       : <><div className="head"><h1 className="sm">Tvoji cilji</h1><button className="link" onClick={done}>Preskoči</button></div><div className="card"><Plan ok="Začni" onDone={done} /></div></>}
   </div></div>

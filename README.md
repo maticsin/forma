@@ -26,7 +26,7 @@ Mapa `dist/` je navadna statična stran in deluje tudi v podmapi (npr. GitHub Pa
 ## Namestitev na iPhone
 
 1. V Safariju odpri <https://maticsin.github.io/forma/>.
-2. Deli → Dodaj na začetni zaslon.
+2. V meniju ob naslovu strani tapni Deli, razširi seznam in izberi »Dodaj na začetni zaslon«.
 3. Aplikacijo odpiraj z ikone. Safari in nameščena aplikacija imata ločene podatke.
 
 Podatki so samo v telefonu, zato občasno naredi varnostno kopijo: Nastavitve → Varnostna kopija.

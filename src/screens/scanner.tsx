@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import { useEffect, useRef, useState } from 'react'
 import { prepareZXingModule, readBarcodes } from 'zxing-wasm/reader'
 import wasmUrl from 'zxing-wasm/reader/zxing_reader.wasm?url'
@@ -51,12 +52,12 @@ export function Scanner({ onFood, onManual, onClose }: { onFood: (f: Food) => vo
     return () => { stop = true; clearTimeout(timer); stream?.getTracks().forEach(t => t.stop()) }
   }, [])
   const clean = typed.replace(/\D/g, '')
-  return <div className="scan" role="dialog" aria-label="Skener črtne kode">
+  return createPortal(<div className="scan" role="dialog" aria-label="Skener črtne kode">
     <video ref={video} playsInline muted />{st.s === 'scan' && <span className="frame" />}
     <div className="top"><button className="icb" aria-label="Zapri" onClick={onClose}><Icon n="x" /></button>{torch !== undefined && <button className="icb" aria-label="Svetilka" aria-pressed={torch} onClick={() => { void track.current?.applyConstraints({ advanced: [{ torch: !torch } as MediaTrackConstraintSet] }); setTorch(!torch) }}><Icon n="flash" /></button>}</div>
     <div className="bot">
       <p role="status" className="b">{st.s === 'scan' ? 'Črtno kodo postavi v okvir' : st.s === 'look' ? `Iščem ${st.code} …` : st.s === 'nocam' ? st.msg : st.why === 'missing' ? `Izdelka ${st.code} ni v bazi.` : 'Ni povezave, izdelka pa ni med shranjenimi.'}</p>
       {st.s === 'none' ? <><button className="btn" style={{ background: '#fff', color: '#111' }} onClick={() => onManual(st.code)}>Prepiši z embalaže</button>{st.why === 'offline' && <button className="btn" style={{ background: '#fff3', color: '#fff' }} onClick={() => void look(st.code)}>Poskusi znova</button>}<button className="btn" style={{ background: '#fff3', color: '#fff' }} onClick={() => { busy.current = false; setSt({ s: 'scan' }) }}>Skeniraj drugo kodo</button></>
         : st.s !== 'look' && <form style={{ display: 'flex', gap: 8 }} onSubmit={e => { e.preventDefault(); if (validEan(clean)) void look(clean) }}><input className="inp" style={{ background: '#fffffff0', color: '#111' }} inputMode="numeric" placeholder="ali vpiši številko" aria-label="Številka črtne kode" value={typed} onChange={e => setTyped(e.target.value)} /><button className="btn fit" style={{ background: '#fff', color: '#111' }} disabled={!validEan(clean)}>Išči</button></form>}
-    </div></div>
+    </div></div>, document.body)
 }
