@@ -20,7 +20,7 @@ export function RestWatcher() {
     if (!r) return
     const left = r.end - Date.now()
     if (left < -3000) { rest.set(null); return }
-    const t = setTimeout(() => { if (s?.sound !== false) beep(); rest.set(null); toast('Počitek je končan. Naslednja serija!') }, Math.max(0, left))
+    const t = setTimeout(() => { if (Date.now() - r.end > 3000) { rest.set(null); return } if (s?.sound !== false) beep(); rest.set(null); toast('Počitek je končan. Naslednja serija!') }, Math.max(0, left))
     return () => clearTimeout(t)
   }, [r, s?.sound])
   useEffect(() => {
@@ -70,11 +70,11 @@ export function Totals({ w }: { w: Workout }) {
   return <div className="stat3"><div><b>{dur(w.end - w.start)}</b><span className="t2">trajanje</span></div><div><b>{v || !km ? int(v) + ' kg' : km.toFixed(1).replace('.', ',') + ' km'}</b><span className="t2">{v || !km ? 'volumen' : 'razdalja'}</span></div><div><b>{w.items.reduce((s, i) => s + i.sets.filter(counts).length, 0)}</b><span className="t2">delovnih serij</span></div></div>
 }
 function Summary({ w, plan, tplChanged, onClose }: { w: Workout; plan: Doc; tplChanged: boolean; onClose: () => void }) {
-  const lib = useLib(), prs = newRecords(w, lib.workouts, typeOf(lib)), [saved, setSaved] = useState(false)
+  const lib = useLib(), forgot = Date.now() - w.end > 6e5, prs = newRecords(w, lib.workouts, typeOf(lib)), [saved, setSaved] = useState(false)
   const n = lib.workouts.filter(x => x.id !== w.id).length + 1
   const best = (i: Workout['items'][0]) => { const t = lib.get(i.ex)?.t ?? 'W'; return i.sets.filter(counts).sort((a, b) => setVol(t, b) - setVol(t, a) || (b.r ?? 0) - (a.r ?? 0))[0] }
   return <Sheet title={`Trening št. ${n} opravljen`} onClose={onClose}><div className="stack">
-    <p className="mute">{w.name}</p><Totals w={w} />
+    <p className="mute">{w.name}</p><Totals w={w} />{forgot && <p className="small mute">Trening je ostal odprt, zato je konec zapisan ob zadnji seriji. Čas lahko popraviš v zgodovini.</p>}
     {prs.length > 0 && <div className="stack" style={{ gap: 8 }}><h2>Novi rekordi</h2>{prs.map((p, i) => <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'center' }}><span className="badge"><Icon n="trophy" s />{recVal(p.kind, p.v)}</span><span className="g"><span className="t1">{lib.get(p.ex)?.n}</span><span className="t2">{REC_NAME[p.kind]}, prej {recVal(p.kind, p.old)}</span></span></div>)}</div>}
     <div>{w.items.map(i => <p key={i.id} style={{ display: 'flex', gap: 10, padding: '4px 0' }}><span className="g">{lib.get(i.ex)?.n}</span><span className="mute">{plSets(i.sets.length)}{best(i)?.w ? ` · do ${best(i).w!.toString().replace('.', ',')} kg` : ''}</span></p>)}</div>
     {(tplChanged || !w.tpl) && !saved && <button className="btn sec2" onClick={async () => { await saveAsTemplate(w.tpl ? plan : w, w.tpl); setSaved(true); toast(w.tpl ? 'Predloga je posodobljena.' : 'Shranjeno med predloge.') }}>{w.tpl ? 'Posodobi predlogo s temi spremembami' : 'Shrani kot predlogo'}</button>}

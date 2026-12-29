@@ -54,6 +54,10 @@ export function lastItem(ws: Workout[], ex: string, before = Infinity): { item: 
   for (const w of ws) if (w.start < before && (!best || w.start > best.w.start)) { const item = w.items.find(i => i.ex === ex && i.sets.length); if (item) best = { item, w } }
   return best
 }
+/** Superset z eno samo vajo ni več superset. */
+export const tidySS = (items: WItem[]) => items.map(i => (i.ss !== undefined && items.filter(x => x.ss === i.ss).length < 2 ? { ...i, ss: undefined } : i))
+/** Oznake serij: ogrevalne se ne štejejo v zaporedno številko. */
+export const setNos = (sets: WSet[]) => { let n = 0; return sets.map(s => { if (s.t !== 'W') n++; return s.t === 'N' ? String(n) : s.t === 'W' ? 'O' : s.t === 'D' ? 'D' : 'X' }) }
 /** Prejšnja serija istega zaporedja: ogrevalne se primerjajo z ogrevalnimi. */
 export function prevSet(prev: WItem | undefined, sets: WSet[], idx: number) {
   if (!prev) return undefined

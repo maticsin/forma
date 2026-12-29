@@ -4,14 +4,14 @@ import { db, uid } from '../db'
 import { MONTHS, DOW, addDays, clock, dayDiff, dayKey, dur, fromKey, relDay, shortDay } from '../lib/date'
 import { typeOf, useLib } from '../lib/exercises'
 import { int, pl, plEx, plSets } from '../lib/fmt'
-import { counts, volume } from '../lib/calc'
+import { counts, setNos, volume } from '../lib/calc'
 import { PROGRAMS, toItems } from '../lib/programs'
 import { active, back, go, toast, useStore, workoutOpen } from '../lib/store'
 import { cloneItems, saveAsTemplate, startTemplate, startWorkout } from '../lib/workout'
 import type { Doc, Template, Workout } from '../types'
 import { Editor } from '../ui/editor'
 import { ExerciseList, setText } from '../ui/ex'
-import { Confirm, Icon, IconBtn, Menu, Seg, Sheet, TextSheet } from '../ui/kit'
+import { Confirm, Gone, Icon, IconBtn, Menu, Seg, Sheet, TextSheet } from '../ui/kit'
 import { ExerciseSheet } from './exercise'
 import { Totals } from './active'
 
@@ -65,7 +65,7 @@ function DocLines({ d, plan }: { d: Doc; plan?: boolean }) {
   const lib = useLib(), [info, setInfo] = useState<string>()
   return <><div className="stack">{d.items.map(i => { const t = lib.get(i.ex)?.t ?? 'W'; return <div key={i.id}><button className="b" onClick={() => setInfo(i.ex)}>{lib.get(i.ex)?.n ?? 'Neznana vaja'}</button>
     {plan ? <p className="t2">{plSets(i.sets.length)}{i.sets.some(s => s.r) ? ` × ${[...new Set(i.sets.map(s => s.r).filter(Boolean))].join('/')}` : ''}{i.ss !== undefined ? ` · superset ${i.ss}` : ''}</p>
-      : i.sets.map((s, k) => <p key={s.id} style={{ display: 'flex', gap: 10 }}><span className="mute n" style={{ width: 20 }}>{s.t === 'N' ? k + 1 : s.t === 'W' ? 'O' : s.t === 'D' ? 'D' : 'X'}</span>{setText(t, s)}{s.rpe ? <span className="mute">@{String(s.rpe).replace('.', ',')}</span> : null}</p>)}
+      : i.sets.map((s, k) => <p key={s.id} style={{ display: 'flex', gap: 10 }}><span className="mute n" style={{ width: 20 }}>{setNos(i.sets)[k]}</span>{setText(t, s)}{s.rpe ? <span className="mute">@{String(s.rpe).replace('.', ',')}</span> : null}</p>)}
     {i.note && <p className="t2">{i.note}</p>}</div> })}</div>{info && <ExerciseSheet id={info} onClose={() => setInfo(undefined)} />}</>
 }
 
@@ -88,7 +88,7 @@ function History() {
 }
 export function WorkoutPage({ id }: { id: string }) {
   const lib = useLib(), w = lib.workouts.find(x => x.id === id), [menu, setMenu] = useState(false), [del, setDel] = useState(false)
-  if (!w) return <div className="page"><div className="head"><IconBtn n="back" label="Nazaj" onClick={() => back('trening/zgodovina')} /></div><p className="empty">Tega treninga ni več.</p></div>
+  if (!w) return <Gone text="Tega treninga ni več." to="trening/zgodovina" />
   const ago = dayDiff(dayKey(), w.day)
   return <div className="page"><div className="head"><IconBtn n="back" label="Nazaj" onClick={() => back('trening/zgodovina')} /><h1 className="sm">{w.name}</h1><IconBtn n="more" label="Možnosti" onClick={() => setMenu(true)} /></div>
     <p className="mute" style={{ margin: '0 0 12px' }}>{shortDay(w.day)} ob {clock(w.start)}{ago > 0 ? `, pred ${pl(ago, 'dnevom', 'dnevoma', 'dnevi', 'dnevi')}` : ''}</p>
@@ -102,6 +102,7 @@ export function WorkoutPage({ id }: { id: string }) {
 /** Urejanje predloge ali že opravljenega treninga. */
 export function DocPage({ kind, id }: { kind: 'template' | 'workout'; id: string }) {
   const src = useLiveQuery(async () => (id === 'nova' ? { id: uid(), name: 'Nova predloga', items: [], order: Date.now() } as Template : (kind === 'template' ? await db.templates.get(id) : await db.workouts.get(id)) ?? null), [id, kind])
+  if (src === null) return <Gone text={kind === 'template' ? 'Te predloge ni več.' : 'Tega treninga ni več.'} to="trening" />
   return src ? <DocEdit key={id} kind={kind} src={src} /> : null
 }
 function DocEdit({ kind, src }: { kind: 'template' | 'workout'; src: Template | Workout }) {
@@ -109,7 +110,7 @@ function DocEdit({ kind, src }: { kind: 'template' | 'workout'; src: Template | 
   const save = async () => {
     const items = d.items.map(i => ({ ...i, sets: kind === 'workout' ? i.sets.map(s => ({ ...s, done: true })) : i.sets })).filter(i => i.sets.length)
     if (!items.length) { toast('Dodaj vsaj eno vajo.'); return }
-    if (kind === 'template') await db.templates.put({ ...(d as Template), name: d.name.trim() || 'Predloga', items }); else await db.workouts.put({ ...w, name: d.name.trim() || 'Trening', day: dayKey(w.start), items })
+    if (kind === 'template') await db.templates.put({ ...(d as Template), name: d.name.trim() || 'Predloga', mod: Date.now(), items }); else await db.workouts.put({ ...w, name: d.name.trim() || 'Trening', day: dayKey(w.start), items })
     back('trening')
   }
   const mins = Math.round((w.end - w.start) / 6e4), local = kind === 'workout' ? `${dayKey(w.start)}T${clock(w.start).padStart(5, '0')}` : ''

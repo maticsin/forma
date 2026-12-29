@@ -22,7 +22,7 @@ export function SettingsPage() {
   const read = (el: HTMLInputElement, f: (t: string) => void) => { const x = el.files?.[0]; el.value = ''; if (x) void x.text().then(f) }
   return <div className="page"><div className="head"><IconBtn n="back" label="Nazaj" onClick={() => back()} /><h1 className="sm">Nastavitve</h1></div>
     <div className="sec" style={{ marginTop: 4 }}><h2>Cilji</h2></div><div className="list">{row('Izračunaj cilje', '', () => setSh('plan'))}{row('Kalorije in hranila', `${int(goals.kcal)} kcal`, () => setSh('goals'))}</div>
-    <div className="sec"><h2>Trening</h2></div><div className="list">{row('Počitek med serijami', s.rest ? mmss(s.rest) : 'Brez', () => setSh('rest'))}{row('Počitek po ogrevalni', s.warmRest ? mmss(s.warmRest) : 'Brez', () => setSh('warm'))}{row('Drog in plošče', `${num(s.bar)} kg`, () => setSh('plates'))}{sw('Samodejni počitek', 'autoRest', 'Zažene se, ko označiš serijo')}{sw('Zvok ob koncu počitka', 'sound')}{sw('Zaslon ostane prižgan', 'awake', 'Med treningom, da odštevalnik zapiska')}</div>
+    <div className="sec"><h2>Trening</h2></div><div className="list">{row('Počitek med serijami', s.rest ? mmss(s.rest) : 'Brez', () => setSh('rest'))}{row('Počitek po ogrevalni', s.warmRest ? mmss(s.warmRest) : 'Brez', () => setSh('warm'))}{row('Drog in plošče', `${num(s.bar)} kg`, () => setSh('plates'))}{sw('Samodejni počitek', 'autoRest', 'Zažene se, ko označiš serijo')}{sw('Zvok ob koncu počitka', 'sound', 'Slišiš ga, če telefon ni v tihem načinu')}{sw('Zaslon ostane prižgan', 'awake', 'Med treningom, da odštevalnik zapiska')}</div>
     <div className="sec"><h2>Prikaz</h2></div><div className="stack"><Seg label="Tema" v={s.theme} set={theme => set({ theme })} opts={[['auto', 'Kot telefon'], ['light', 'Svetla'], ['dark', 'Temna']]} /><div className="list">{sw('Voda', 'water')}{sw('Počutje in navade', 'checkin', 'Spanec, razpoloženje, energija')}</div></div>
     <div className="sec"><h2>Podatki</h2></div><div className="list">
       {row('Shrani varnostno kopijo', s.lastBackup ? relDay(dayKey(s.lastBackup)) : 'Še nikoli', () => void backupNow(dayKey()))}{row('Obnovi iz kopije', '', () => f1.current!.click())}{row('Uvozi zgodovino iz Stronga', '', () => f2.current!.click())}{row('Izvozi treninge v CSV', '', () => void saveFile(`forma-treningi-${dayKey()}.csv`, exportCSV(lib.workouts, id => lib.get(id)?.n ?? id), 'text/csv'))}
@@ -57,7 +57,7 @@ function GoalsSheet({ g, cup, onClose }: { g: Goals; cup: number; onClose: () =>
 }
 export function Plan({ onDone, ok = 'Uporabi te cilje' }: { onDone: () => void; ok?: string }) {
   const [p, setP] = useState<Partial<Profile>>({ sex: 'm', activity: 1.45, rate: 0 }), s = <K extends keyof Profile>(k: K) => (v?: Profile[K]) => setP(o => ({ ...o, [k]: v }))
-  useEffect(() => { void getKV('profile').then(x => { if (x) setP(x) }) }, [])
+  useEffect(() => { void (async () => { const x = await getKV('profile'), w = (await db.measures.where('type').equals('weight').sortBy('day')).at(-1); if (x || w) setP(o => ({ ...o, ...x, ...(w ? { weight: w.v } : {}) })) })() }, [])
   const valid = (p.age ?? 0) >= 14 && (p.age ?? 0) < 100 && (p.height ?? 0) >= 120 && (p.height ?? 0) < 230 && (p.weight ?? 0) >= 35 && (p.weight ?? 0) < 300, g = valid ? calcGoals(p as Profile) : null
   const minor = (p.age ?? 99) < 18
   useEffect(() => { if (minor && (p.rate ?? 0) < 0) s('rate')(0) }, [minor])

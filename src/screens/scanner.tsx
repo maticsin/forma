@@ -17,7 +17,7 @@ export async function decode(img: ImageData) {
 type State = { s: 'scan' } | { s: 'look'; code: string } | { s: 'none'; code: string; why: 'missing' | 'offline' } | { s: 'nocam'; msg: string }
 export function Scanner({ onFood, onManual, onClose }: { onFood: (f: Food) => void; onManual: (code?: string) => void; onClose: () => void }) {
   const video = useRef<HTMLVideoElement>(null), [st, setSt] = useState<State>({ s: 'scan' }), [typed, setTyped] = useState(''), track = useRef<MediaStreamTrack>(undefined), [torch, setTorch] = useState<boolean>()
-  const busy = useRef(false)
+  const busy = useRef(false), nocam = useRef<State>(undefined)
   const look = async (code: string) => {
     busy.current = true; setSt({ s: 'look', code })
     const r = await lookupCode(code)
@@ -47,7 +47,7 @@ export function Scanner({ onFood, onManual, onClose }: { onFood: (f: Food) => vo
         track.current = stream.getVideoTracks()[0]
         if ((track.current.getCapabilities?.() as { torch?: boolean } | undefined)?.torch) setTorch(false)
         video.current!.srcObject = stream; await video.current!.play(); void loop()
-      } catch (e) { if (!stop) setSt({ s: 'nocam', msg: (e as Error).name === 'NotAllowedError' ? 'Dostop do kamere ni dovoljen. Omogoči ga v nastavitvah telefona ali vpiši kodo.' : 'Kamera ni na voljo. Vpiši kodo ročno.' }) }
+      } catch (e) { if (!stop) setSt(nocam.current = { s: 'nocam', msg: (e as Error).name === 'NotAllowedError' ? 'Dostop do kamere ni dovoljen. Omogoči ga v nastavitvah telefona ali vpiši kodo.' : 'Kamera ni na voljo. Vpiši kodo ročno.' }) }
     })()
     return () => { stop = true; clearTimeout(timer); stream?.getTracks().forEach(t => t.stop()) }
   }, [])
@@ -57,7 +57,7 @@ export function Scanner({ onFood, onManual, onClose }: { onFood: (f: Food) => vo
     <div className="top"><button className="icb" aria-label="Zapri" onClick={onClose}><Icon n="x" /></button>{torch !== undefined && <button className="icb" aria-label="Svetilka" aria-pressed={torch} onClick={() => { void track.current?.applyConstraints({ advanced: [{ torch: !torch } as MediaTrackConstraintSet] }); setTorch(!torch) }}><Icon n="flash" /></button>}</div>
     <div className="bot">
       <p role="status" className="b">{st.s === 'scan' ? 'Črtno kodo postavi v okvir' : st.s === 'look' ? `Iščem ${st.code} …` : st.s === 'nocam' ? st.msg : st.why === 'missing' ? `Izdelka ${st.code} ni v bazi.` : 'Ni povezave, izdelka pa ni med shranjenimi.'}</p>
-      {st.s === 'none' ? <><button className="btn" style={{ background: '#fff', color: '#111' }} onClick={() => onManual(st.code)}>Prepiši z embalaže</button>{st.why === 'offline' && <button className="btn" style={{ background: '#fff3', color: '#fff' }} onClick={() => void look(st.code)}>Poskusi znova</button>}<button className="btn" style={{ background: '#fff3', color: '#fff' }} onClick={() => { busy.current = false; setSt({ s: 'scan' }) }}>Skeniraj drugo kodo</button></>
+      {st.s === 'none' ? <><button className="btn" style={{ background: '#fff', color: '#111' }} onClick={() => onManual(st.code)}>Prepiši z embalaže</button>{st.why === 'offline' && <button className="btn" style={{ background: '#fff3', color: '#fff' }} onClick={() => void look(st.code)}>Poskusi znova</button>}<button className="btn" style={{ background: '#fff3', color: '#fff' }} onClick={() => { busy.current = false; setTyped(''); setSt(nocam.current ?? { s: 'scan' }) }}>{nocam.current ? 'Vpiši drugo kodo' : 'Skeniraj drugo kodo'}</button></>
         : st.s !== 'look' && <form style={{ display: 'flex', gap: 8 }} onSubmit={e => { e.preventDefault(); if (validEan(clean)) void look(clean) }}><input className="inp" style={{ background: '#fffffff0', color: '#111' }} inputMode="numeric" placeholder="ali vpiši številko" aria-label="Številka črtne kode" value={typed} onChange={e => setTyped(e.target.value)} /><button className="btn fit" style={{ background: '#fff', color: '#111' }} disabled={!validEan(clean)}>Išči</button></form>}
     </div></div>, document.body)
 }

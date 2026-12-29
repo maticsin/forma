@@ -8,7 +8,7 @@ import { MEALS, entryOf, loadFoods, mealNow, recipeFood, saveFood, searchFoods, 
 import { back, go, toast } from '../lib/store'
 import type { Entry, Food, Macros, MealId, Portion, Recipe, SavedFood, SavedMeal } from '../types'
 import { Barbell, MacroCols } from '../ui/barbell'
-import { Confirm, Find, Icon, IconBtn, Menu, NumIn, Seg, Sheet, TextSheet } from '../ui/kit'
+import { Confirm, Find, Gone, Icon, IconBtn, Menu, NumIn, Seg, Sheet, TextSheet } from '../ui/kit'
 import { Scanner } from './scanner'
 
 const amountText = (e: Pick<Entry, 'g' | 'u' | 'label'>) => (e.label ? e.label + (e.g ? ` (${num(e.g)} ${e.u ?? 'g'})` : '') : e.g ? `${num(e.g)} ${e.u ?? 'g'}` : '')
@@ -59,14 +59,14 @@ function Details({ m, day, onClose }: { m: Macros; day: string; onClose: () => v
 export function Water({ day, goal }: { day: string; goal: number }) {
   const s = useKV('settings'), d = useLiveQuery(() => db.days.get(day), [day]), [ed, setEd] = useState(false), v = d?.water ?? 0
   if (!s?.water) return null
-  const add = (n: number) => void patchDay(day, { water: Math.max(0, v + n) })
+  const add = (n: number) => void patchDay(day, o => ({ water: Math.max(0, (o.water ?? 0) + n) }))
   return <section><div className="sec"><h2>Voda</h2></div><div className="card" style={{ display: 'flex', alignItems: 'center', gap: 12 }}><button className="g" onClick={() => setEd(true)} aria-label="Uredi količino vode"><b className="n" style={{ fontSize: 20 }}>{num(v / 1000, 2)}<span className="mute" style={{ fontWeight: 480, fontSize: 15 }}> / {num(goal / 1000, 2)} l</span></b><div className="meter"><i className="b1" style={{ width: Math.min(100, (v / goal) * 100) + '%' }} /></div></button>
     <button className="btn sec2 fit lo" aria-label="Odstrani kozarec" disabled={!v} onClick={() => add(-s.cup)}>−</button><button className="btn sec2 fit lo" onClick={() => add(s.cup)}><Icon n="drop" s />+{num(s.cup / 100, 1)} dl</button></div>
     {ed && <WaterSheet v={v} onClose={() => setEd(false)} onOk={n => void patchDay(day, { water: n })} />}</section>
 }
 function WaterSheet({ v, onOk, onClose }: { v: number; onOk: (n: number) => void; onClose: () => void }) {
   const [n, set] = useState<number | undefined>(v || undefined)
-  return <Sheet title="Voda danes" onClose={onClose}><NumIn v={n} set={set} label="Skupaj" unit="ml" auto /><div className="acts"><button className="btn" onClick={() => { onOk(n ?? 0); onClose() }}>Shrani</button></div></Sheet>
+  return <Sheet title="Voda" onClose={onClose}><NumIn v={n} set={set} label="Skupaj" unit="ml" auto /><div className="acts"><button className="btn" onClick={() => { onOk(n ?? 0); onClose() }}>Shrani</button></div></Sheet>
 }
 
 /* ---------- vnos količine ---------- */
@@ -109,12 +109,14 @@ function EntrySheet({ e, onClose }: { e: Entry; onClose: () => void }) {
 }
 
 /* ---------- dodajanje ---------- */
+/** Tudi še neuporabljeni recepti se najdejo v iskanju. */
+const withRecipes = (mine: SavedFood[] = [], rs: Recipe[] = []) => [...mine, ...rs.filter(r => !mine.some(f => f.id === 'r' + r.id)).map(r => ({ ...recipeFood(r), uses: 0, last: 0 }))]
 type Tab = 'n' | 'f' | 'o' | 'r'
 export function AddFoodPage({ day, meal, scan }: { day: string; meal: MealId; scan?: boolean }) {
   const [q, setQ] = useState(''), [tab, setTab] = useState<Tab>('n'), [ready, setReady] = useState<boolean | null>(null), [sel, setSel] = useState<Food>(), [form, setForm] = useState<Partial<Food>>(), [sc, setSc] = useState(!!scan), [quick, setQuick] = useState(false), [added, setAdded] = useState(0), [ml, setMl] = useState(meal), [mm, setMm] = useState<SavedMeal>(), [rm, setRm] = useState<Recipe>()
   const mine = useLiveQuery(() => db.foods.orderBy('last').reverse().toArray(), []), meals = useLiveQuery(() => db.meals.toArray(), []), recipes = useLiveQuery(() => db.recipes.toArray(), [])
   useEffect(() => { loadFoods().then(() => setReady(true), () => setReady(false)) }, [])
-  const res = useMemo(() => (ready !== null ? searchFoods(q, mine ?? []) : []), [q, ready, mine])
+  const res = useMemo(() => (ready !== null ? searchFoods(q, withRecipes(mine, recipes)) : []), [q, ready, mine, recipes])
   const add = async (x: { f: Food; g: number; label?: string; meal: MealId; amt: number; pi: number }) => {
     await db.entries.put({ ...entryOf(x.f, x.g, x.label), id: uid(), day, meal: x.meal, at: Date.now() }); await saveFood(x.f, { amt: x.amt, pi: x.pi })
     setSel(undefined); setAdded(a => a + 1); setQ(''); toast(`${x.f.n}: dodano, ${int((x.f.m[0] * x.g) / 100)} kcal.`)
@@ -173,20 +175,22 @@ export function FoodForm({ init, onDone, onClose }: { init: Partial<Food>; onDon
 /* ---------- recept ---------- */
 export function RecipePage({ id }: { id: string }) {
   const src = useLiveQuery(async () => (id === 'nov' ? { id: uid(), n: '', servings: 2, items: [] } as Recipe : (await db.recipes.get(id)) ?? null), [id])
+  if (src === null) return <Gone text="Tega recepta ni več." to="prehrana" />
   return src ? <RecipeEdit key={id} src={src} /> : null
 }
 function RecipeEdit({ src }: { src: Recipe }) {
-  const [r, setR] = useState(src), [q, setQ] = useState(''), [sel, setSel] = useState<Food>(), [ready, setReady] = useState(false), [sc, setSc] = useState(false), [form, setForm] = useState<Partial<Food>>()
+  const [init] = useState(src), [r, setR] = useState<Omit<Recipe, 'servings'> & { servings?: number }>(src), [ask, setAsk] = useState(false), n = Math.max(1, r.servings ?? 1), [q, setQ] = useState(''), [sel, setSel] = useState<Food>(), [ready, setReady] = useState(false), [sc, setSc] = useState(false), [form, setForm] = useState<Partial<Food>>()
   const mine = useLiveQuery(() => db.foods.toArray(), [])
   useEffect(() => { loadFoods().finally(() => setReady(true)).catch(() => {}) }, [])
   const res = useMemo(() => (ready ? searchFoods(q, (mine ?? []).filter(f => f.id !== 'r' + r.id), 25) : []), [q, ready, mine])
-  const tot = r.items.reduce((s, i) => addM(s, i.m), ZERO), per = scaleM(tot, 1 / Math.max(1, r.servings))
-  return <div className="page"><div className="head"><IconBtn n="back" label="Nazaj" onClick={() => back('prehrana')} /><h1 className="sm">Recept</h1><button className="btn fit lo" disabled={!r.n.trim() || !r.items.length} onClick={async () => { const x = { ...r, n: r.n.trim() }; await db.recipes.put(x); if (await db.foods.get('r' + r.id)) await saveFood(recipeFood(x)); back('prehrana'); toast('Recept je shranjen.') }}>Shrani</button></div>
-    <div className="card stack"><label className="fld"><span>Ime</span><input className="inp" value={r.n} onChange={e => setR({ ...r, n: e.target.value })} placeholder="npr. Bolonjska omaka" /></label><NumIn v={r.servings} set={v => setR({ ...r, servings: v ?? 1 })} label="Število porcij" /><div><p className="t2">Ena porcija</p><Preview m={per} /></div></div>
+  const tot = r.items.reduce((s, i) => addM(s, i.m), ZERO), per = scaleM(tot, 1 / n)
+  return <div className="page"><div className="head"><IconBtn n="back" label="Nazaj" onClick={() => (r === init ? back('prehrana') : setAsk(true))} /><h1 className="sm">Recept</h1><button className="btn fit lo" disabled={!r.n.trim() || !r.items.length} onClick={async () => { const x = { ...r, servings: n, n: r.n.trim() }; await db.recipes.put(x); if (await db.foods.get('r' + r.id)) await saveFood(recipeFood(x)); back('prehrana'); toast('Recept je shranjen.') }}>Shrani</button></div>
+    <div className="card stack"><label className="fld"><span>Ime</span><input className="inp" value={r.n} onChange={e => setR({ ...r, n: e.target.value })} placeholder="npr. Bolonjska omaka" /></label><NumIn v={r.servings} set={v => setR({ ...r, servings: v })} label="Število porcij" /><div><p className="t2">Ena porcija</p><Preview m={per} /></div></div>
     <div className="sec"><h2>Sestavine</h2></div>
     {r.items.length > 0 && <div className="list" style={{ marginBottom: 12 }}>{r.items.map((i, k) => <div className="row" key={k} style={{ paddingRight: 6 }}><span className="g"><span className="t1">{i.n}</span><span className="t2">{num(i.g)} {i.u ?? 'g'}</span></span><span className="n">{int(i.m[0])}</span><IconBtn n="x" label={`Odstrani ${i.n}`} onClick={() => setR({ ...r, items: r.items.filter((_, j) => j !== k) })} /></div>)}</div>}
     <div className="cols" style={{ alignItems: 'center' }}><Find v={q} set={setQ} ph="Dodaj sestavino" /><button className="btn fit" style={{ flex: 'none', minHeight: 46, padding: '0 14px' }} aria-label="Skeniraj črtno kodo" onClick={() => setSc(true)}><Icon n="scan" /></button></div>
     {q && <div className="list" style={{ marginTop: 10 }}>{res.map(f => <button key={f.id} className="row" onClick={() => setSel(f)}><span className="g"><span className="t1">{f.n}</span><span className="t2">{f.br}</span></span><span className="mute small">{int(f.m[0])} kcal/100 {f.u ?? 'g'}</span></button>)}{ready && !res.length && <p className="empty">Ni zadetkov.</p>}</div>}
+    {ask && <Confirm title="Zavržem spremembe?" yes="Zavrzi" onClose={() => setAsk(false)} onYes={() => back('prehrana')} />}
     {sel && <FoodSheet f={sel} ok="Dodaj v recept" onClose={() => setSel(undefined)} onAdd={x => { setR(o => ({ ...o, items: [...o.items, { n: x.f.n, g: x.g, u: x.f.u, m: scaleM(x.f.m, x.g / 100) }] })); setSel(undefined); setQ('') }} />}
     {sc && <Scanner onClose={() => setSc(false)} onFood={f => { setSc(false); setSel(f) }} onManual={code => { setSc(false); setForm({ code }) }} />}
     {form && <FoodForm init={form} onClose={() => setForm(undefined)} onDone={f => { setForm(undefined); setSel(f) }} />}

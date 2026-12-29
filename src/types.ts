@@ -8,11 +8,11 @@ export interface Exercise {
   /** izbrana vaja: ima slovenska navodila in animacijo */
   x?: 1; custom?: 1
 }
-export interface WSet { id: string; t: SetType; w?: number; r?: number; d?: number; km?: number; rpe?: number; done?: boolean }
+export interface WSet { id: string; t: SetType; w?: number; r?: number; d?: number; km?: number; rpe?: number; done?: boolean; /** kdaj je bila označena, samo med treningom */ at?: number }
 export interface WItem { id: string; ex: string; sets: WSet[]; note?: string; rest?: number; ss?: number }
 export interface Doc { name: string; note?: string; items: WItem[] }
 export interface Workout extends Doc { id: string; day: string; start: number; end: number; tpl?: string }
-export interface Template extends Doc { id: string; folder?: string; order: number; used?: number }
+export interface Template extends Doc { id: string; folder?: string; order: number; used?: number; /** zadnje ročno urejanje */ mod?: number }
 export interface Folder { id: string; name: string; order: number }
 export interface ActiveWorkout extends Doc { id: string; start: number; tpl?: string }
 
@@ -42,5 +42,5 @@ export interface Goals { kcal: number; p: number; c: number; f: number; water: n
 export interface Profile { sex: 'm' | 'z'; age: number; height: number; weight: number; activity: number; rate: number }
 export interface Settings {
   theme: 'auto' | 'light' | 'dark'; rest: number; warmRest: number; autoRest: boolean; sound: boolean; awake: boolean
-  bar: number; plates: number[]; checkin: boolean; water: boolean; cup: number; onboarded: boolean; lastBackup?: number
+  bar: number; plates: number[]; checkin: boolean; water: boolean; cup: number; onboarded: boolean; lastBackup?: number; /** opomnik za kopijo je odložen do */ snooze?: number
 }

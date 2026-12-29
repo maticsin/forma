@@ -32,14 +32,15 @@ let tid = 0
 export const toast = (text: string, undo?: () => void) => toastStore.set({ id: ++tid, text, undo })
 
 /* ---------- navigacija ---------- */
-const parse = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')) || 'danes'
+const parse = () => { const h = location.hash.replace(/^#\/?/, ''); try { return decodeURIComponent(h) || 'danes' } catch { return 'danes' } }
 const route = plain(typeof location === 'undefined' ? 'danes' : parse())
 if (typeof window !== 'undefined') window.addEventListener('popstate', () => route.set(parse()))
-let depth = 0
+/* globina je zapisana v zgodovini, zato je pravilna tudi po potegu nazaj z roba zaslona */
+const depth = () => (history.state as { d?: number } | null)?.d ?? 0
 export const useRoute = () => useStore(route).split('/')
 export function go(path: string, replace = false) {
   if (parse() === path) return
-  replace ? history.replaceState(null, '', '#/' + encodeURI(path)) : (depth++, history.pushState(null, '', '#/' + encodeURI(path)))
+  replace ? history.replaceState({ d: depth() }, '', '#/' + encodeURI(path)) : history.pushState({ d: depth() + 1 }, '', '#/' + encodeURI(path))
   route.set(path)
 }
-export function back(fallback = 'danes') { if (depth > 0) { depth--; history.back() } else go(fallback, true) }
+export function back(fallback = 'danes') { if (depth() > 0) history.back(); else go(fallback, true) }

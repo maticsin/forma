@@ -10,6 +10,7 @@ export function unlockAudio() {
 }
 export function beep(n = 3) {
   if (!ctx) return
+  if (ctx.state !== 'running') void ctx.resume() // iOS ga ustavi ob klicu ali preklopu aplikacije
   for (let i = 0; i < n; i++) {
     const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * 0.22
     o.frequency.value = i === n - 1 ? 1175 : 880

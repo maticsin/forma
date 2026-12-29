@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { parseNum } from '../lib/fmt'
+import { back } from '../lib/store'
 
 const P: Record<string, string> = {
   del: 'M9 5.5h12v13H9L3 12zM12 9.5l5 5M17 9.5l-5 5',
@@ -20,8 +21,9 @@ export function Sheet({ title, onClose, children, full, action }: { title: strin
   const ref = useRef<HTMLDivElement>(null), id = useId(), close = useRef(onClose)
   close.current = onClose
   useEffect(() => {
-    const prev = document.activeElement as HTMLElement | null
-    ref.current?.focus({ preventScroll: true })
+    /* polje z autoFocus fokus že ima; če mu ga vzamemo, se na iPhonu tipkovnica ne odpre */
+    const own = ref.current?.contains(document.activeElement), prev = own ? null : document.activeElement as HTMLElement | null
+    if (!own) ref.current?.focus({ preventScroll: true })
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); const all = document.querySelectorAll('.sheet'); if (all[all.length - 1] === ref.current) close.current() } }
     document.addEventListener('keydown', k)
     return () => { document.removeEventListener('keydown', k); prev?.focus?.({ preventScroll: true }) }
@@ -49,11 +51,13 @@ export const Switch = ({ on, set, label }: { on: boolean; set: (v: boolean) => v
 export function Seg<T extends string | number>({ v, set, opts, label }: { v: T; set: (v: T) => void; opts: [T, string][]; label: string }) {
   return <div className="seg" role="group" aria-label={label}>{opts.map(([k, n]) => <button key={k} aria-pressed={v === k} onClick={() => set(k)}>{n}</button>)}</div>
 }
+export const Gone = ({ text, to }: { text: string; to: string }) => <div className="page"><div className="head"><IconBtn n="back" label="Nazaj" onClick={() => back(to)} /></div><p className="empty">{text}</p></div>
+const inText = (v?: number) => (v === undefined ? '' : String(Math.round(v * 100) / 100).replace('.', ','))
 /** Vnos decimalnega števila z vejico; kliče set samo z veljavno vrednostjo ali undefined. */
 export function NumIn({ v, set, label, unit, hide, auto, ph }: { v?: number; set: (v?: number) => void; label: string; unit?: string; hide?: boolean; auto?: boolean; ph?: string }) {
-  const [s, setS] = useState(v === undefined ? '' : String(v).replace('.', ','))
+  const [s, setS] = useState(inText(v))
   const last = useRef(v)
-  useEffect(() => { if (v !== last.current) { last.current = v; setS(v === undefined ? '' : String(v).replace('.', ',')) } }, [v])
+  useEffect(() => { if (v !== last.current) { last.current = v; setS(inText(v)) } }, [v])
   const input = <span className="unit"><input className="inp" inputMode="decimal" value={s} placeholder={ph} aria-label={label} autoFocus={auto} autoComplete="off"
     onFocus={e => e.target.select()} onChange={e => { const t = e.target.value.replace(/[^\d.,]/g, ''); setS(t); const p = parseNum(t); last.current = p; set(p) }} />{unit && <i>{unit}</i>}</span>
   return hide ? input : <label className="fld"><span>{label}</span>{input}</label>

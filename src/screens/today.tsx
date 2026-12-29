@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { db, patchDay, setMeasure, uid, useKV, setKV } from '../db'
+import { db, patchDay, patchKV, setMeasure, uid, useKV, setKV } from '../db'
+import { backupDue, backupNow } from '../lib/backup'
 import { counts, sumM, volume } from '../lib/calc'
 import { DOW, dayKey, dowLong, dur, fromKey, range, relDay, weekStart, MONTHS } from '../lib/date'
 import { typeOf, useLib } from '../lib/exercises'
@@ -40,6 +41,8 @@ export function TodayPage({ day = dayKey() }: { day?: string }) {
       : !done.length && (day === today ? nxt ? <div className="card" style={{ marginTop: 0 }}><p className="b">{nxt.name}</p><p className="t2" style={{ marginBottom: 12 }}>{nxt.items.map(i => lib.get(i.ex)?.n.replace(/ \(.*/, '')).join(', ')}</p><div className="cols"><button className="btn" onClick={() => startTemplate(nxt, lib.workouts)}>Začni</button><button className="btn sec2" style={{ flex: '0 0 auto', width: 'auto' }} onClick={() => go('trening')}>Izberi drugega</button></div></div>
         : <div className="card empty" style={{ marginTop: 0 }}>Izberi pripravljen program ali sestavi svojo predlogo.<button className="btn" onClick={() => go('trening')}>Odpri treninge</button></div> : <p className="mute small" style={{ margin: '0 2px' }}>Ta dan ni treninga.</p>)}
 
+    {day === today && !a && backupDue(s, lib.workouts.length) && <div className="card"><p className="b">Shrani varnostno kopijo</p><p className="t2" style={{ marginBottom: 12 }}>{s.lastBackup ? `Zadnja kopija: ${relDay(dayKey(s.lastBackup)).toLowerCase()}.` : 'Kopije še nimaš.'} Podatki so samo v tem telefonu.</p><div className="cols"><button className="btn" onClick={() => void backupNow(today)}>Shrani</button><button className="btn sec2" onClick={() => void patchKV('settings', { snooze: Date.now() + 7 * 864e5 })}>Pozneje</button></div></div>}
+
     <div className="sec"><h2>Telo</h2></div>
     <button className="card row" onClick={() => setKg(true)}><span className="g"><span className="t1">Telesna teža</span><span className="t2">{w0 ? relDay(w0.day) : 'Še ni meritve'}</span></span>{w0 && <b className="n" style={{ fontSize: 20 }}>{num(w0.v)} kg</b>}<Icon n="plus" s /></button>
     <Water day={day} goal={goals.water} />
@@ -58,7 +61,7 @@ function CheckIn({ day }: { day: string }) {
   return <><div className="sec"><h2>Počutje</h2></div><div className="card stack" style={{ gap: 16 }}>
     <button style={{ display: 'flex', alignItems: 'center', minHeight: 30 }} onClick={() => setSl(true)}><span className="g">Spanec</span><b className="n" style={{ fontSize: 18 }}>{d.sleep ? `${num(d.sleep, 2)} h` : <span className="link" style={{ margin: 0, padding: 0 }}>Vpiši ure</span>}</b></button>
     <Scale n="Razpoloženje" lo="slabo" hi="odlično" v={d.mood} set={mood => void patchDay(day, { mood })} /><Scale n="Energija" lo="brez moči" hi="polno moči" v={d.energy} set={energy => void patchDay(day, { energy })} /></div>
-    <div className="sec"><h2>Navade</h2></div><div className="list">{habits.map(h => { const on = !!d.habits?.[h.id]; return <button key={h.id} className="row" role="checkbox" aria-checked={on} onClick={() => void patchDay(day, { habits: { ...d.habits, [h.id]: !on } })}><span className="g">{h.n}</span><span className="chk" style={on ? { background: 'var(--green)', color: '#fff' } : undefined}><Icon n="check" /></span></button> })}
+    <div className="sec"><h2>Navade</h2></div><div className="list">{habits.map(h => { const on = !!d.habits?.[h.id]; return <button key={h.id} className="row" role="checkbox" aria-checked={on} onClick={() => void patchDay(day, o => ({ habits: { ...o.habits, [h.id]: !on } }))}><span className="g">{h.n}</span><span className="chk" style={on ? { background: 'var(--green)', color: '#fff' } : undefined}><Icon n="check" /></span></button> })}
       <button className="row" onClick={() => setAdd(true)}><Icon n="plus" /><span className="g">Dodaj navado</span></button></div>
     {sl && <SleepSheet v={d.sleep} onClose={() => setSl(false)} onOk={sleep => void patchDay(day, { sleep })} />}
     {add && <TextSheet title="Nova navada" ph="npr. 10.000 korakov, raztezanje" onClose={() => setAdd(false)} onOk={n => void setKV('habits', [...habits, { id: uid(), n }])} />}</>

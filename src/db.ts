@@ -54,9 +54,11 @@ export async function patchKV<K extends 'settings' | 'goals'>(k: K, p: Partial<K
 /** undefined, dokler se ne naloži */
 export const useKV = <K extends keyof KV>(k: K) => useLiveQuery(() => getKV(k), [k])
 
-export async function patchDay(day: string, p: Partial<Day>) {
+/** Funkcija dobi sveže stanje, da se hitri zaporedni dotiki ne prepišejo. */
+export async function patchDay(day: string, p: Partial<Day> | ((d: Partial<Day>) => Partial<Day>)) {
   await db.transaction('rw', db.days, async () => {
-    await db.days.put({ ...(await db.days.get(day)), ...p, day })
+    const o = (await db.days.get(day)) ?? {}
+    await db.days.put({ ...o, ...(typeof p === 'function' ? p(o) : p), day })
   })
 }
 export async function setMeasure(type: string, day: string, v: number) {

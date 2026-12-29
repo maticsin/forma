@@ -35,7 +35,7 @@ svg { display: block; }
 .tabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 6px calc(var(--bot) + 4px); background: var(--bar); border-top: 1px solid var(--line); }
 .tabs button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 0; color: var(--mute); font-size: 11px; font-weight: 500; min-height: 46px; border-radius: 10px; }
 /* med tipkanjem je na telefonu prostora malo, zato spodnjo vrstico skrije */
-@media (pointer: coarse) { :root:has(input:focus, textarea:focus) :is(.tabs, .mini) { display: none; } }
+@media (pointer: coarse) { :root:has(.page input:focus, .page textarea:focus) :is(.tabs, .mini) { display: none; } }
 .tabs button[aria-current] { color: var(--ink); font-weight: 650; }
 .tabs button[aria-current] .i { stroke-width: 2.5; }
 

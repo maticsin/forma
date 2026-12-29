@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, uid, useKV, type ExPref } from '../db'
-import { lastItem, prevSet, warmups } from '../lib/calc'
+import { lastItem, prevSet, setNos, tidySS, warmups } from '../lib/calc'
 import { mmss } from '../lib/date'
 import { useLib } from '../lib/exercises'
 import { num } from '../lib/fmt'
@@ -55,7 +55,7 @@ export function Editor({ doc, set, mode, before, footer, bottom }: Props) {
     let b = buf ?? ''
     if (k === 'del') b = buf === null ? show(focus.f, fSet[focus.f]).replace(/:/g, '').slice(0, -1) : b.slice(0, -1)
     else if (k === ',') { if (focus.f === 'r' || focus.f === 'd' || b.includes(',')) return; b = (b || '0') + ',' }
-    else { if (b.replace(',', '').length >= (focus.f === 'r' ? 4 : 6) || (b.split(',')[1]?.length ?? 0) >= 2) return; b = b === '0' ? k : b + k }
+    else { if (!b.includes(',') && (focus.f === 'w' || focus.f === 'km') && b.length >= 4) return; if (b.replace(',', '').length >= (focus.f === 'r' ? 4 : 6) || (b.split(',')[1]?.length ?? 0) >= 2) return; b = b === '0' ? k : b + k }
     setBuf(b)
     let v: number | undefined
     if (focus.f === 'd') { const p = b.padStart(6, '0'); v = b ? +p.slice(0, 2) * 3600 + +p.slice(2, 4) * 60 + +p.slice(4) : undefined }
@@ -96,13 +96,13 @@ export function Editor({ doc, set, mode, before, footer, bottom }: Props) {
     for (const f of FIELDS[typ(i)]) { const h = hint(i, i.sets.indexOf(s), f); if (s[f] === undefined && h !== undefined) fill[f] = h }
     const t = typ(i), full = { ...s, ...fill }
     if (!filled(full)) { toast(t === 'D' || t === 'C' ? 'Najprej vpiši čas.' : 'Najprej vpiši ponovitve.'); open(i, s, FIELDS[t].at(-1)!); return }
-    setOf(i.id, s.id, { ...fill, done: true })
+    setOf(i.id, s.id, { ...fill, done: true, at: Date.now() })
     setFocus(null)
     /* v supersetu počivaš šele po zadnji vaji kroga */
     const idx = doc.items.indexOf(i), n = i.sets.indexOf(s), later = i.ss !== undefined && doc.items.slice(idx + 1).some(x => x.ss === i.ss && x.sets[n] && !x.sets[n].done)
     if (!later && i.sets[n + 1]?.t !== 'D') void startRest(await restFor(i.ex, i, s.t === 'W'))
   }
-  const addSet = (i: WItem) => { const l = i.sets.at(-1); item(i.id, x => ({ ...x, sets: [...x.sets, { id: uid(), t: 'N', w: l?.w, ...(mode === 'template' ? { r: l?.r, d: l?.d, km: l?.km } : {}) }] })) }
+  const addSet = (i: WItem) => { const e = i.sets.at(-1), l = e?.t === 'W' && mode !== 'template' ? undefined : e; item(i.id, x => ({ ...x, sets: [...x.sets, { id: uid(), t: 'N', w: l?.w, ...(mode === 'template' ? { r: l?.r, d: l?.d, km: l?.km } : {}) }] })) }
   const addEx = (ids: string[]) => {
     set(d => ({ ...d, items: [...d.items, ...ids.map(ex => {
       const p = lastItem(lib.workouts, ex, before)?.item, n = p?.sets.length ?? 3
@@ -125,16 +125,16 @@ export function Editor({ doc, set, mode, before, footer, bottom }: Props) {
       {doc.items.map(i => {
         const x = lib.get(i.ex), t = typ(i), fs = FIELDS[t], prev = prevOf(i), pn = prefs[i.ex]?.note
         const cls = 'sg' + (fs.length === 1 ? ' one' : '') + (mode !== 'active' && fs.length > 1 ? ' nochk' : '')
-        let no = 0
+        const nos = setNos(i.sets)
         return <section key={i.id} className={'exb' + (i.ss !== undefined ? ' ss' : '')} style={i.ss !== undefined ? { ['--ssc' as string]: SSC[groups.indexOf(i.ss) % 4] } : undefined} aria-label={x?.n}>
           <header><button className="nm" onClick={() => setInfo(i.ex)}>{x?.n ?? 'Neznana vaja'}{i.ss !== undefined && <span className="t2">Superset {groups.indexOf(i.ss) + 1}</span>}</button><IconBtn n="more" label={`Možnosti: ${x?.n}`} onClick={() => setMenu(i.id)} /></header>
           {pn && <p className="small mute" style={{ padding: '0 16px 6px' }}>{pn}</p>}
           {i.note !== undefined && <textarea className="notein" rows={1} autoFocus={i.note === ''} value={i.note} placeholder="Opomba k vaji" aria-label="Opomba k vaji" onChange={e => { const v = e.target.value; item(i.id, o => ({ ...o, note: v })) }} onBlur={() => { if (!i.note) item(i.id, o => ({ ...o, note: undefined })) }} />}
           <div className={cls + ' sgh'}><span>Serija</span><span>Prej</span>{fs.map(f => <span key={f}>{HEAD(t, f)}</span>)}<span /></div>
           {i.sets.map((s, k) => {
-            const p = prevSet(prev, i.sets, k); if (s.t !== 'W') no++
+            const p = prevSet(prev, i.sets, k)
             return <div key={s.id}><div className={cls + (s.done && mode === 'active' ? ' done' : '')}>
-              <button className={'no ' + s.t} aria-label={`Serija ${k + 1}, vrsta in brisanje`} onClick={() => setSetMenu([i.id, s.id])}>{s.t === 'N' ? no : s.t === 'W' ? 'O' : s.t === 'D' ? 'D' : 'X'}</button>
+              <button className={'no ' + s.t} aria-label={`Serija ${k + 1}, vrsta in brisanje`} onClick={() => setSetMenu([i.id, s.id])}>{nos[k]}</button>
               <button className="pv" disabled={!p} aria-label={p ? `Prevzemi prejšnje: ${setText(t, p)}` : 'Ni prejšnje serije'} onClick={() => p && setOf(i.id, s.id, Object.fromEntries(fs.map(f => [f, p[f]])))}>{p ? setText(t, p) : '–'}</button>
               {fs.map((f, fi) => { const on = focus?.s === s.id && focus.f === f, v = s[f]; return (
                 <button key={f} className={'cell' + (on ? ' on' : '') + (v === undefined ? ' ph' : '')} onClick={() => open(i, s, f)} aria-label={`${HEAD(t, f)}, serija ${k + 1}: ${show(f, v) || 'prazno'}`}>
@@ -177,7 +177,7 @@ export function Editor({ doc, set, mode, before, footer, bottom }: Props) {
         : { n: 'link', label: 'Odstrani iz superseta', on: () => set(d => { const g = mItem.ss, left = d.items.filter(i => i.ss === g && i.id !== mItem.id); return { ...d, items: d.items.map(i => (i.id === mItem.id || (left.length < 2 && i.ss === g) ? { ...i, ss: undefined } : i)) } }) },
       { n: 'swap', label: 'Zamenjaj vajo', on: () => setPick({ replace: mItem.id }) },
       doc.items.length > 1 && { n: 'up', label: 'Spremeni vrstni red', on: () => setOrder(true) },
-      { n: 'trash', label: 'Odstrani vajo', red: true, on: () => { const old = doc.items; set(d => ({ ...d, items: d.items.filter(i => i.id !== mItem.id) })); toast('Vaja je odstranjena.', () => set(d => ({ ...d, items: old }))) } },
+      { n: 'trash', label: 'Odstrani vajo', red: true, on: () => { const at = doc.items.indexOf(mItem); set(d => ({ ...d, items: tidySS(d.items.filter(i => i.id !== mItem.id)) })); toast('Vaja je odstranjena.', () => set(d => ({ ...d, items: d.items.some(i => i.id === mItem.id) ? d.items : d.items.toSpliced(at, 0, { ...mItem, ss: undefined }) }))) } },
     ]} />}
     {sm && ss && <Sheet title="Vrsta serije" onClose={() => setSetMenu(undefined)}><div className="list">
       {SETS.map(([k, n, d]) => <button key={k} className="row" onClick={() => { setOf(sm.id, ss.id, { t: k }); setSetMenu(undefined) }}><span className="g"><span className={'t1' + (ss.t === k ? ' b' : '')}>{n}</span><span className="t2">{d}</span></span>{ss.t === k && <Icon n="check" />}</button>)}

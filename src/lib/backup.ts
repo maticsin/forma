@@ -12,6 +12,8 @@ export async function restoreBackup(text: string) {
     for (const t of TABLES) if (Array.isArray(j.data[t])) { await db.table(t).clear(); await db.table(t).bulkPut(j.data[t]) }
   })
 }
+/** Podatki so samo v telefonu, zato po petih treningih enkrat na mesec opomni na kopijo. */
+export const backupDue = (s: { lastBackup?: number; snooze?: number }, workouts: number, now = Date.now()) => workouts >= 5 && now - (s.lastBackup ?? 0) > 30 * 864e5 && now > (s.snooze ?? 0)
 /** Na iPhonu odpre meni za deljenje (Shrani v Datoteke), drugje prenese datoteko. */
 export async function saveFile(name: string, text: string, type: string) {
   const file = new File([text], name, { type })

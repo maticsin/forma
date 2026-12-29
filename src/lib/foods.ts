@@ -101,9 +101,11 @@ export function suspicious(m: Macros) {
 export const MEALS = { z: 'Zajtrk', k: 'Kosilo', v: 'Večerja', p: 'Prigrizki' } as const
 export const mealNow = (h = new Date().getHours()) => (h < 10 ? 'z' : h < 12 ? 'p' : h < 16 ? 'k' : h < 18 ? 'p' : h < 22 ? 'v' : 'p') as keyof typeof MEALS
 export async function saveFood(f: Food, used?: { amt: number; pi: number }) {
+  /* zvezdica in števci veljajo iz baze, ne iz morda zastarele kopije na zaslonu */
+  const { fav: _, uses: __, last: ___, amt: ____, pi: _____, ...pure } = f as SavedFood
   await db.transaction('rw', db.foods, async () => {
     const o = await db.foods.get(f.id)
-    await db.foods.put({ ...(o ?? { uses: 0, last: 0 }), ...f, ...(used ? { uses: (o?.uses ?? 0) + 1, last: Date.now(), ...used } : {}) })
+    await db.foods.put({ ...(o ?? { uses: 0, last: 0 }), ...pure, ...(used ? { uses: (o?.uses ?? 0) + 1, last: Date.now(), ...used } : {}) })
   })
 }
 export const entryOf = (f: Food, g: number, label?: string): Omit<Entry, 'id' | 'day' | 'meal' | 'at'> =>

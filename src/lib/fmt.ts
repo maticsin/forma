@@ -6,8 +6,11 @@ export function num(v: number | undefined | null, dec = 1) {
   return (r < 0 ? '−' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (f ? ',' + f : '')
 }
 export const int = (v: number | undefined | null) => num(v, 0)
+/** Če sta v zapisu pika in vejica, je decimalno zadnje ločilo. */
 export function parseNum(s: string): number | undefined {
-  const v = parseFloat(s.replace(/\s/g, '').replace(',', '.'))
+  s = s.replace(/\s/g, '')
+  if (s.includes(',') && s.includes('.')) s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '') : s.replace(/,/g, '')
+  const v = parseFloat(s.replace(',', '.'))
   return isFinite(v) ? v : undefined
 }
 /** iskanje brez šumnikov in velikih črk */
