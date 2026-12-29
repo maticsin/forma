@@ -1,6 +1,6 @@
 /* Delovanje brez interneta. Vrednosti v __…__ vpiše vite.config.ts. */
-const CORE = 'forma-c2d40b553e29'
-const core = ["./","assets/archivo-latin-ext-wdth-normal-DoIm6L5f.woff2","assets/archivo-latin-wdth-normal-BiZWqQLQ.woff2","assets/index-Bo1jwkEL.js","assets/index-C91O0s_G.css","assets/zxing_reader-xXr49bmf.wasm","data/exercises.json","data/foods.json","data/products.json","icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest"]
+const CORE = 'forma-b5afb0d90b1e'
+const core = ["./","assets/archivo-latin-ext-wdth-normal-DoIm6L5f.woff2","assets/archivo-latin-wdth-normal-BiZWqQLQ.woff2","assets/index-B0b_StEP.js","assets/index-B2cuN53E.css","assets/zxing_reader-xXr49bmf.wasm","data/exercises.json","data/foods.json","data/products.json","icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest"]
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CORE).then(c => c.addAll(core.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()))
 })
