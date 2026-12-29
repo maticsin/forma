@@ -42,7 +42,7 @@ Omejitve spletne aplikacije na iPhonu: ne bere Apple Zdravja in ne opozori na ko
 | `public/data` | vaje, živila, izdelki |
 | `scripts` | priprava podatkov |
 
-Vse animacije naenkrat izriše `npx vite-node scripts/figure_sheet.ts pregled.svg`. Skripte `build_*.py` in `usda_extract.py` pričakujejo prenesene izvorne podatke v podmapah delovne mape; poti so na vrhu vsake skripte.
+Vse animacije naenkrat izriše `npx vite-node scripts/figure_sheet.ts pregled.svg`. Skripte `build_*.py` in `usda_extract.py` so bile uporabljene za enkratno pripravo podatkov in jih za delo z aplikacijo ne potrebuješ. Poganjajo se iz mape, ki ima izvorne podatke v `ex/`, `usda/` in `off/`, seznama `exercises_sl.txt` in `foods_sl.txt` pa kot `py/ex.txt` in `py/map.txt`.
 
 ## Viri in licence
 
