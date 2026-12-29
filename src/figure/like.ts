@@ -1,0 +1,40 @@
+/**
+ * Vaje iz razširjene knjižnice, pri katerih je gib v bistvu enak kot pri kateri od animiranih.
+ * Aplikacija ob njih izpiše, čigav gib je prikazan. Česar ni tukaj, dobi samo zemljevid mišic.
+ */
+const T: Record<string, string> = {
+  'Bench Press (Barbell)': 'Barbell Guillotine Bench Press|Bench Press - With Bands|Neck Press|Wide-Grip Barbell Bench Press|Bench Press - Powerlifting|Bench Press with Chains|Reverse Band Bench Press|Chain Press',
+  'Bench Press (Dumbbell)': 'Dumbbell Bench Press with Neutral Grip|One Arm Dumbbell Bench Press',
+  'Incline Bench Press (Dumbbell)': 'Hammer Grip Incline DB Bench Press|Incline Dumbbell Bench With Palms Facing In',
+  'Decline Bench Press (Barbell)': 'Wide-Grip Decline Barbell Bench Press|Decline Smith Press|Smith Machine Decline Press',
+  'Chest Press (Machine)': 'Leverage Chest Press', 'Chest Fly (Dumbbell)': 'Flat Bench Cable Flyes', 'Cable Crossover': 'Cross Over - With Bands',
+  'Push Up': 'Push-Up Wide|Pushups (Close and Wide Hand Positions)|Push-Ups - Close Triceps Position|Plyo Push-up',
+  'Pullover (Dumbbell)': 'Bent-Arm Dumbbell Pullover', 'Triceps Dip': 'Parallel Bar Dip', 'Bench Dip': 'Weighted Bench Dip',
+  'Deadlift (Barbell)': 'Deadlift with Bands|Deadlift with Chains|Reverse Band Deadlift|Axle Deadlift|Clean Deadlift', 'Deadlift (Trap Bar)': 'Rickshaw Deadlift',
+  'Sumo Deadlift (Barbell)': 'Sumo Deadlift with Bands|Sumo Deadlift with Chains|Reverse Band Sumo Deadlift',
+  'Romanian Deadlift (Barbell)': 'Smith Machine Stiff-Legged Deadlift|Stiff-Legged Barbell Deadlift|Romanian Deadlift from Deficit', 'Rack Pull (Barbell)': 'Rack Pull with Bands',
+  'Good Morning (Barbell)': 'Band Good Morning|Stiff Leg Barbell Good Morning', 'Pull Through (Cable)': 'Band Good Morning (Pull Through)',
+  'Bent Over Row (Barbell)': 'Smith Machine Bent Over Row', 'Bent Over One Arm Row (Dumbbell)': 'One-Arm Kettlebell Row', 'T Bar Row': 'Bent Over Two-Arm Long Bar Row',
+  'Seated Row (Cable)': 'Seated One-arm Cable Pulley Rows', 'Inverted Row (Bodyweight)': 'Bodyweight Mid Row|Inverted Row with Straps|Suspended Row',
+  'Pull Up': 'Weighted Pull Ups|Wide-Grip Rear Pull-Up|V-Bar Pullup', 'Chin Up': 'Mixed Grip Chin', 'Lat Pulldown (Cable)': 'Full Range-Of-Motion Lat Pulldown', 'Lat Pulldown (Close Grip)': 'V-Bar Pulldown',
+  'Straight Arm Pulldown (Cable)': 'Rope Straight-Arm Pulldown', 'Back Extension': 'Weighted Ball Hyperextension|Hyperextensions With No Hyperextension Bench',
+  'Shrug (Barbell)': 'Cable Shrugs|Leverage Shrug', 'Upright Row (Barbell)': 'Smith Machine Upright Row|Upright Cable Row|Upright Row - With Bands',
+  'Squat (Barbell)': 'Barbell Full Squat|Narrow Stance Squats|Olympic Squat|Speed Squats|Squat with Bands|Squat with Chains|Squat with Plate Movers|Wide Stance Barbell Squat|Reverse Band Power Squat',
+  'Front Squat (Barbell)': 'Front Squat (Clean Grip)', 'Squat (Bodyweight)': 'Squats - With Bands', 'Hack Squat (Machine)': 'Narrow Stance Hack Squats', 'Leg Press': 'Narrow Stance Leg Press',
+  'Lunge (Barbell)': 'Barbell Walking Lunge', 'Lunge (Dumbbell)': 'Dumbbell Rear Lunge', 'Leg Extension (Machine)': 'Single-Leg Leg Extension', 'Seated Leg Curl (Machine)': 'Seated Band Hamstring Curl',
+  'Glute Bridge (Bodyweight)': 'Hip Lift with Band', 'Kettlebell Swing': 'Vertical Swing',
+  'Standing Calf Raise (Machine)': 'Smith Machine Calf Raise|Standing Barbell Calf Raise|Standing Dumbbell Calf Raise|Calf Raise On A Dumbbell|Calf Raises - With Bands', 'Seated Calf Raise (Machine)': 'Barbell Seated Calf Raise', 'Calf Press (Leg Press)': 'Calf Press',
+  'Overhead Press (Barbell)': 'Barbell Shoulder Press', 'Shoulder Press (Dumbbell)': 'Seated Dumbbell Press', 'Shoulder Press (Machine)': 'Leverage Shoulder Press', 'Arnold Press (Dumbbell)': 'Kettlebell Arnold Press',
+  'Lateral Raise (Dumbbell)': 'Lateral Raise - With Bands|Power Partials|Dumbbell Raise', 'Lateral Raise (Cable)': 'Standing Low-Pulley Deltoid Raise|One-Arm Side Laterals', 'Front Raise (Dumbbell)': 'Front Two-Dumbbell Raise',
+  'Rear Delt Fly (Dumbbell)': 'Bent Over Dumbbell Rear Delt Raise With Head On Bench', 'Face Pull (Cable)': 'Cable Rope Rear-Delt Rows',
+  'Bicep Curl (Barbell)': 'Close-Grip Standing Barbell Curl|Wide-Grip Standing Barbell Curl', 'Bicep Curl (EZ Bar)': 'Close-Grip EZ Bar Curl|Close-Grip EZ-Bar Curl with Band', 'Bicep Curl (Dumbbell)': 'Dumbbell Alternate Bicep Curl|Standing Inner-Biceps Curl', 'Bicep Curl (Cable)': 'Standing One-Arm Cable Curl',
+  'Hammer Curl (Dumbbell)': 'Alternate Hammer Curl', 'Incline Curl (Dumbbell)': 'Alternate Incline Dumbbell Curl|Incline Hammer Curls|Incline Inner Biceps Curl|Flexor Incline Dumbbell Curls',
+  'Preacher Curl (Barbell)': 'Cable Preacher Curl|One Arm Dumbbell Preacher Curl|Two-Arm Dumbbell Preacher Curl|Preacher Hammer Dumbbell Curl|Reverse Barbell Preacher Curls', 'Reverse Curl (Barbell)': 'Reverse Cable Curl|Reverse Plate Curls|Standing Dumbbell Reverse Curl',
+  'Triceps Pushdown (Bar)': 'Reverse Grip Triceps Pushdown|Triceps Pushdown - V-Bar Attachment', 'Overhead Triceps Extension (Cable)': 'Cable Rope Overhead Triceps Extension|Speed Band Overhead Triceps',
+  'Overhead Triceps Extension (Dumbbell)': 'Standing One-Arm Dumbbell Triceps Extension|Standing Overhead Barbell Triceps Extension|Kettlebell Overhead Triceps Extension|Dumbbell One-Arm Triceps Extension',
+  'Skullcrusher (EZ Bar)': 'Lying Triceps Press|Lying Dumbbell Tricep Extension|Band Skull Crusher|Dumbbell Tricep Extension -Pronated Grip', 'Bench Press - Close Grip (Barbell)': 'Close-Grip EZ-Bar Press|Smith Machine Close-Grip Bench Press|Reverse Triceps Bench Press',
+  'Triceps Kickback (Dumbbell)': 'Standing Bent-Over Two-Arm Dumbbell Triceps Extension', 'Wrist Curl (Barbell)': 'Seated Palm-Up Barbell Wrist Curl|Seated Dumbbell Palms-Up Wrist Curl|Seated Two-Arm Palms-Up Low-Pulley Wrist Curl',
+  Crunch: 'Weighted Crunches', 'Sit Up': 'Janda Sit-Up|Weighted Sit-Ups - With Bands', 'Bicycle Crunch': 'Elbow to Knee', 'Cable Crunch': 'Rope Crunch', 'Russian Twist': 'Plate Twist', 'Ab Wheel': 'Barbell Ab Rollout - On Knees', 'Ab Crunch (Machine)': 'Cable Seated Crunch',
+  Running: 'Sprints|Shuttle Runs|Hill Sprints', 'Running (Treadmill)': 'Jogging, Treadmill|Assault Runner', Walking: 'Hiking|Rucking|Trail Running/Walking', 'Stair Machine': 'Step Mill',
+}
+export const LIKE: Record<string, string> = Object.fromEntries(Object.entries(T).flatMap(([k, v]) => v.split('|').map(n => [n, k])))

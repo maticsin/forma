@@ -1,0 +1,241 @@
+@Jajca in mlečno
+Jajce|jajca egg|=171287|kos M:55,kos L:65
+Jajce, trdo kuhano|kuhana jajca|=173424|kos:50
+Jajčni beljak|beljaki|=172183|kos:33
+Jajčni rumenjak|rumenjaki|=172184|kos:17
+Mleko, polnomastno 3,5 %|mleko|=172217|kozarec 2 dl:206
+Mleko, 1,5–2 %|delno posneto mleko|=172205|kozarec 2 dl:206
+Mleko, posneto|lahko mleko|milk nonfat fluid without added|kozarec 2 dl:206
+Jogurt, navadni polnomastni|jogurt naravni|=171284|lonček:180
+Grški jogurt, 0 %|grski jogurt lahki|=170894|lonček:150
+Grški jogurt, polnomastni|grski jogurt|=171304|lonček:150
+Kefir, navadni|kefir|=170904|kozarec 2,5 dl:255
+Skuta, zrnata polnomastna|cottage sirček zrnat|=172179|lonček:200
+Skuta, zrnata 2 %|cottage lahki sirček|=172182|lonček:200
+Rikota|ricotta|=170851|žlica:30
+Mocarela|mozzarella|=170845|kepica:125
+Sir gavda|gouda|=171241|rezina:20
+Sir edamec|edam|=173419|rezina:20
+Sir ementalec|švicarski sir swiss|cheese swiss|rezina:20
+Sir čedar|cheddar|=173414|rezina:20
+Parmezan|parmesan grana|=170848|žlica:10
+Feta|feta|=173420|kos:30
+Brie|brie|=172177|kos:30
+Kamamber|camembert|cheese camembert|kos:30
+Kozji sir, mehki|kozji|=173435|kos:30
+Gorgonzola (modri sir)|plesnivi sir|cheese blue|kos:30
+Kremni sir|namaz cream cheese|=173418|žlica:15
+Kisla smetana, 20 %|smetana|=171257|žlica:25
+Sladka smetana, 36 %|smetana za stepanje|=170859|žlica:15
+Maslo|puter surovo maslo|=173410|žlička:5,žlica:14
+Sirotkine beljakovine v prahu|whey protein|beverages protein powder whey|merica:30
+Kondenzirano mleko, sladkano||milk canned condensed sweetened|žlica:20
+@Meso in ribe
+Piščančje prsi, surove|piscancje prsi file|=171077|kos:170
+Piščančje prsi, pečene|piscancje prsi|=171477|kos:120
+Piščančje bedro brez kože, surovo|stegno|=173627|kos:110
+Piščančje bedro brez kože, pečeno|stegno|=172388|kos:80
+Piščančje peruti, pečene|perutničke krilca|=173630|kos:34
+Puranje prsi, surove|puran|=171098|kos:150
+Puranje prsi, pečene|puran|=171496|kos:110
+Mleta govedina, 10 % maščobe, surova|mleto meso|=174030|porcija:125
+Mleta govedina, 20 % maščobe, surova|mleto meso burger|=174036|porcija:125
+Goveji zrezek, pusti, surov|steak biftek rumpsteak|=171804|kos:200
+Goveji file, surov|biftek|=171803|kos:180
+Goveja jetra, surova|jetrca|=169451|porcija:120
+Teletina, ledja, surova|telečji zrezek|=173826|kos:130
+Svinjski kare, pusti, surov|svinjina zrezek|=168230|kos:140
+Svinjski file, surov|ribica svinjina|=168249|kos:140
+Svinjski file, pečen|ribica svinjina|=168250|kos:110
+Potrebušina, surova|panceta|=167812|porcija:80
+Slanina, ocvrta|bacon|=168322|rezina:8
+Šunka, kuhana|sunka|=173864|rezina:20
+Salama, suha|salama|=174603|rezina:8
+Hrenovka|hot dog|=172968|kos:50
+Klobasa, svinjska|klobase|sausage pork fresh cooked|kos:90
+Jagnjetina, stegno, surovo|jagnje|=172486|porcija:150
+Raca, meso brez kože, surovo||=172410|porcija:150
+Kunec, surov|zajec|=172521|porcija:150
+Losos, surov||=175167|file:150
+Losos, pečen||=175168|file:125
+Losos, dimljen|prekajeni losos|fish salmon chinook smoked|rezina:20
+Tuna v slanici, odcejena|tunina konzerva|=171986|konzerva:104
+Tuna v olju, odcejena|tunina konzerva|=173708|konzerva:104
+Tuna, sveža|tunin zrezek|=175159|zrezek:150
+Sardine v olju, odcejene|sardele|sardine canned oil|konzerva:90
+Skuša, surova|skusa|=175119|file:112
+Trska, surova|oslič bela riba|=171955|file:150
+Postrv, surova||=173717|file:140
+Brancin, surov|morski volk|=175142|file:130
+Kozice, surove|škampi gamberi|=175179|porcija:100
+Lignji, surovi|kalamari|=174223|porcija:150
+Klapavice, surove|školjke dagnje|mussel blue raw|porcija:100
+@Žita, kruh in testenine
+Riž, beli, kuhan|riz|rice white long-grain regular cooked enriched|porcija:180
+Riž, beli, suh|riz surov|rice white long-grain regular raw enriched|porcija:75
+Riž, rjavi, kuhan|riz|rice brown long-grain cooked|porcija:180
+Riž, rjavi, suh|riz surov|rice brown long-grain raw|porcija:75
+Testenine, kuhane|špageti makaroni pasta|pasta cooked unenriched without added salt|porcija:200
+Testenine, suhe|špageti makaroni pasta|pasta dry unenriched|porcija:90
+Testenine, polnozrnate, suhe|špageti pasta|pasta whole-wheat dry|porcija:90
+Ovseni kosmiči|ovsena kaša oats|cereals oats regular quick not fortified dry|porcija:50
+Kruh, beli|bel kruh|=174924|rezina:35
+Kruh, polnozrnat|polnozrnati|bread whole-wheat commercially prepared|rezina:35
+Kruh, rženi|crni kruh|bread rye|rezina:35
+Bageta|francoska štruca|=172675|kos:60
+Toast, polnozrnat|opečenec|bread whole-wheat commercially prepared toasted|rezina:25
+Tortilja, pšenična|tortilla wrap|tortillas ready-to-bake flour|kos:50
+Rogljiček, masleni|croissant|croissants butter|kos:57
+Kvinoja, kuhana|quinoa|quinoa cooked|porcija:185
+Kvinoja, suha|quinoa|quinoa uncooked|porcija:60
+Ajdova kaša, kuhana|ajda|buckwheat groats cooked|porcija:170
+Ajda, suha|ajdova kaša|buckwheat|porcija:60
+Prosena kaša, kuhana|proso|millet cooked|porcija:170
+Prosena kaša, suha|proso|millet raw|porcija:60
+Kuskus, kuhan|couscous|couscous cooked|porcija:160
+Kuskus, suh|couscous|couscous dry|porcija:60
+Bulgur, kuhan||bulgur cooked|porcija:180
+Koruzni zdrob, suh|polenta|cornmeal degermed unenriched yellow|porcija:60
+Ješprenj, kuhan|ječmen|barley pearled cooked|porcija:160
+Pšenična moka, bela|moka|wheat flour white all-purpose unenriched|žlica:8
+Pšenična moka, polnozrnata|moka|wheat flour whole-grain|žlica:8
+Ajdova moka|moka|buckwheat flour whole-groat|žlica:8
+Koruzni kosmiči|cornflakes|cereals ready-to-eat corn flakes|porcija:30
+Granola, domača|müsli musli|=171646|porcija:50
+Riževi vaflji|riževi krekerji|snacks rice cakes brown plain|kos:9
+Preste, slane|prestice|snacks pretzels hard plain salted|porcija:30
+@Stročnice in soja
+Leča, kuhana|leca|lentils mature seeds cooked boiled without salt|porcija:200
+Leča, suha|leca|lentils raw|porcija:60
+Čičerika, kuhana|cicerika|chickpeas mature cooked boiled without salt|porcija:160
+Fižol, rdeči, kuhan|fizol|beans kidney red mature cooked boiled without salt|porcija:170
+Fižol, beli, kuhan|fizol|beans white mature cooked boiled without salt|porcija:170
+Fižol, črni, kuhan|fizol|beans black mature cooked boiled without salt|porcija:170
+Grah, kuhan||peas green cooked boiled drained without salt|porcija:120
+Humus|hummus|hummus commercial|žlica:30
+Tofu, čvrsti||tofu raw firm|kos:125
+Sojin napitek|sojino mleko|soymilk original vanilla unfortified|kozarec 2 dl:206
+Mandljev napitek, nesladkan|mandljevo mleko|almond milk unsweetened|kozarec 2 dl:206
+Edamame||=168411|porcija:100
+@Zelenjava
+Krompir, kuhan||potatoes boiled cooked without skin flesh without salt|srednji:150
+Krompir, surov||potatoes flesh skin raw|srednji:170
+Pomfrit|ocvrt krompir|fast foods potato french fried vegetable oil|porcija:120
+Sladki krompir, pečen|batata|sweet potato cooked baked skin without salt|kos:150
+Sladki krompir, surov|batata|sweet potato raw unprepared|kos:180
+Paradižnik|paradajz|tomatoes red ripe raw year round|srednji:120
+Paradižnik, češnjev|češnjevec|tomatoes red ripe raw year round|kos:15
+Kumara||cucumber with peel raw|kos:300
+Paprika, rdeča||peppers sweet red raw|kos:150
+Paprika, zelena||peppers sweet green raw|kos:150
+Korenje|korenček|carrots raw|srednji:70
+Brokoli, kuhan||broccoli cooked boiled drained without salt|porcija:150
+Brokoli, surov||broccoli raw|porcija:150
+Cvetača, surova|karfijola|cauliflower raw|porcija:150
+Špinača|spinaca|spinach raw|porcija:50
+Solata, zelena|glavnata|lettuce green leaf raw|porcija:80
+Solata, ledenka||lettuce iceberg raw|porcija:80
+Rukola||arugula raw|porcija:30
+Motovilec||cornsalad raw|porcija:50
+Radič||radicchio raw|porcija:50
+Zelje, belo||cabbage raw|porcija:100
+Zelje, kislo||sauerkraut canned|porcija:150
+Bučke|zucchini|squash summer zucchini skin raw|srednja:200
+Jajčevec|melancan|eggplant raw|kos:300
+Buča, maslenka|butternut|squash winter butternut raw|porcija:200
+Buča, hokaido|buča|pumpkin raw|porcija:200
+Čebula|cebula|onions raw|srednja:110
+Česen|cesen|garlic raw|strok:3
+Por||leeks raw|kos:90
+Šampinjoni|gobe|mushrooms white raw|porcija:100
+Stročji fižol, kuhan|strocji|beans snap green cooked boiled drained without salt|porcija:125
+Šparglji|beluši|asparagus raw|porcija:130
+Rdeča pesa, kuhana|pesa|beets cooked boiled drained|porcija:130
+Koruza, sladka, konzervirana||corn sweet yellow canned drained|porcija:80
+Blitva||chard swiss raw|porcija:100
+Brstični ohrovt|brsticni|brussels sprouts raw|porcija:120
+Redkvica||radishes raw|kos:9
+Zelena, stebla||celery raw|steblo:40
+Olive, zelene||olives pickled canned bottled green|kos:4
+Olive, črne||olives ripe canned|kos:4
+Kisle kumarice|kumarice vložene|pickles cucumber dill|kos:35
+Paradižnikova mezga|pelati pasirani|tomato products canned puree without salt|porcija:100
+@Sadje
+Banana||bananas raw|srednja:118
+Jabolko||=171688|srednje:180
+Hruška|hruska|pears raw|srednja:178
+Pomaranča|pomaranca|oranges raw all commercial|srednja:140
+Mandarina||tangerines raw|kos:80
+Limona||lemons raw without peel|kos:60
+Grenivka||grapefruit raw pink red white all|polovica:125
+Jagode||strawberries raw|porcija:150
+Borovnice||blueberries raw|porcija:100
+Maline||raspberries raw|porcija:100
+Robide||blackberries raw|porcija:100
+Grozdje||grapes red green european raw|porcija:120
+Breskev||peaches yellow raw|srednja:150
+Nektarina||nectarines raw|srednja:140
+Marelica||apricots raw|kos:35
+Sliva|slive|plums raw|kos:66
+Češnje|cesnje|cherries sweet raw|porcija:120
+Kivi||kiwifruit green raw|kos:70
+Ananas||pineapple raw all|porcija:150
+Mango||mangos raw|polovica:120
+Lubenica||watermelon raw|rezina:280
+Melona||melons cantaloupe raw|porcija:160
+Granatno jabolko||pomegranates raw|polovica:90
+Avokado|avocado|avocados raw all commercial|polovica:75
+Kaki||persimmons japanese raw|kos:168
+Fige, sveže||figs raw|kos:50
+Dateljni, suhi|datlji|dates medjool|kos:24
+Rozine||raisins seedless|žlica:15
+Marelice, suhe||apricots dried sulfured uncooked|kos:8
+Slive, suhe||plums dried prunes uncooked|kos:10
+@Oreščki, semena in maščobe
+Mandlji|oreški|nuts almonds|pest:28
+Orehi|oreški jedrca|nuts walnuts english|pest:28
+Lešniki|oreški|nuts hazelnuts filberts|pest:28
+Indijski oreščki|kešu cashew|nuts cashew raw|pest:28
+Pistacije|oreški|nuts pistachio raw|pest:28
+Arašidi, praženi|kikiriki|peanuts all types dry-roasted without salt|pest:28
+Arašidovo maslo|kikiriki maslo|peanut butter smooth style without salt|žlica:16
+Bučna semena|pecke|seeds pumpkin squash kernels dried|žlica:10
+Sončnična semena|pecke|seeds sunflower kernels dried|žlica:9
+Lanena semena|lan|seeds flaxseed|žlica:10
+Chia semena|čija|seeds chia dried|žlica:12
+Sezam||seeds sesame whole dried|žlica:9
+Tahini||seeds sesame butter tahini|žlica:15
+Oljčno olje|olivno olje|oil olive salad|žlička:4.5,žlica:13.5
+Sončnično olje|olje|oil sunflower linoleic|žlička:4.5,žlica:13.5
+Kokosovo olje||oil coconut|žlica:13.5
+Repično olje|olje kanola|oil canola|žlica:13.5
+Svinjska mast|mast|lard|žlica:13
+Majoneza||salad dressing mayonnaise regular|žlica:14
+Kokosovo mleko, konzerva||coconut milk canned|žlica:15
+@Sladko, dodatki in pijače
+Sladkor|beli sladkor|sugars granulated|žlička:4
+Med||honey|žlička:7,žlica:21
+Marmelada|džem|jams preserves|žlica:20
+Čokolada, mlečna|cokolada|candies milk chocolate|košček:7
+Čokolada, temna 70–85 %|cokolada|chocolate dark 70-85% cacao|košček:10
+Kakav v prahu, nesladkan|kakav|cocoa dry powder unsweetened|žlica:5
+Lešnikov namaz|čokoladni namaz|chocolate-flavored hazelnut spread|žlica:18
+Sladoled, vanilja||ice creams vanilla|kepica:65
+Krof|krofi|doughnuts yeast-leavened glazed enriched|kos:60
+Palačinka|palacinke|pancakes plain prepared recipe|kos:40
+Čips, krompirjev|cips|snacks potato chips plain salted|porcija:30
+Pokovka|popcorn kokice|snacks popcorn air-popped|porcija:25
+Pica, s sirom|pizza margerita|pizza cheese topping regular crust|kos:105
+Kečap|kecap|catsup|žlica:17
+Gorčica|gorcica senf|mustard prepared yellow|žlička:5
+Sojina omaka||soy sauce made wheat shoyu|žlica:16
+Kis, balzamični|balzamiko|vinegar balsamic|žlica:16
+Kava, črna|espresso|beverages coffee brewed prepared tap water|skodelica:120
+Čaj, nesladkan|caj|beverages tea black brewed tap water|skodelica:240
+Kola|coca cola|=174852|pločevinka 3,3 dl:340
+Pomarančni sok|juice|orange juice raw|kozarec 2 dl:208
+Jabolčni sok|juice|apple juice canned bottled unsweetened without added|kozarec 2 dl:208
+Pivo|pir|alcoholic beverage beer regular all|pločevinka 5 dl:500,steklenica 3,3 dl:330
+Vino, rdeče||alcoholic beverage wine table red|kozarec 1,5 dl:148
+Vino, belo||alcoholic beverage wine table white|kozarec 1,5 dl:148
+Žgane pijače, 40 %|vodka viski rum žganje|alcoholic beverage distilled all 80 proof|šilce 0,3 dl:28

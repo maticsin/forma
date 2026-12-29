@@ -1,0 +1,127 @@
+Barbell_Bench_Press_-_Medium_Grip|Bench Press (Barbell)|W|potisk s prsi klop benč|Lopatici stisni skupaj in nazaj, stopala trdno na tla.;Drog spusti do spodnjega dela prsi, komolci pod kotom približno 45–70°.;Potisni navzgor in rahlo nazaj, zadnjica ostane na klopi.
+Dumbbell_Bench_Press|Bench Press (Dumbbell)|W|potisk s prsi ročke klop|Ročki spusti ob prsih, podlahti naj bosta navpični.;Spodaj začuti razteg, potem potisni navzgor brez udarca ročk.
+Barbell_Incline_Bench_Press_-_Medium_Grip|Incline Bench Press (Barbell)|W|poševna klop potisk zgornje prsi|Naklon klopi naj bo 15–30°.;Drog spusti na zgornji del prsi in ohrani stisnjeni lopatici.
+Incline_Dumbbell_Press|Incline Bench Press (Dumbbell)|W|poševna klop ročke zgornje prsi|Naklon 15–30°, prsni koš drži visoko.;Spuščaj počasi, 2–3 sekunde, in potisni do skoraj iztegnjenih rok.
+Decline_Barbell_Bench_Press|Decline Bench Press (Barbell)|W|negativna klop spodnje prsi|Noge zanesljivo zatakni, preden primeš drog.;Drog spusti na spodnji del prsi.
+Smith_Machine_Bench_Press|Bench Press (Smith Machine)|W|potisk s prsi smith|Klop nastavi tako, da drog pristane na sredini prsi.;Ohrani stisnjeni lopatici in miren spust.
+Smith_Machine_Incline_Bench_Press|Incline Bench Press (Smith Machine)|W|poševna klop smith zgornje prsi|Drog naj pristane nekaj centimetrov pod ključnico.;Nadzoruj spust in ne odbijaj od prsi.
+Machine_Bench_Press|Chest Press (Machine)|W|potisk s prsi naprava|Ročaja naj bosta v višini sredine prsi.;Ramena drži dol in nazaj, ves čas naslonjena na blazino.
+Leverage_Incline_Chest_Press|Incline Chest Press (Machine)|W|poševni potisk naprava zgornje prsi|Sedež nastavi tako, da potiskaš iz višine zgornjih prsi.;Ne iztegni komolcev na silo.
+Dumbbell_Flyes|Chest Fly (Dumbbell)|W|metulj razpiranje ročke|Komolca rahlo pokrči in kot obdrži ves gib.;Spusti samo do prijetnega raztega prsi.
+Butterfly|Chest Fly (Machine)|W|pec deck metulj naprava|Komolca naj bosta v višini prsi.;Spredaj za trenutek stisni, nazaj pa se vračaj počasi.
+Cable_Crossover|Cable Crossover|W|škripec prsi križanje|Naredi korak naprej in se rahlo nagni.;Roki vodi v loku navzdol in skupaj, komolca rahlo pokrčena.
+Low_Cable_Crossover|Low Cable Fly|W|škripec prsi od spodaj zgornje prsi|Škripca nastavi spodaj, roki vodi navzgor do višine brade.;Ramena naj ostanejo spuščena.
+Pushups|Push Up|B|sklece|Telo naj bo ravna črta od glave do pet.;Prsi spusti skoraj do tal, komolci približno 45° od telesa.
+Dips_-_Chest_Version|Chest Dip|B|sklece na bradlji dipi|Nagni se naprej, da prevzamejo delo prsi.;Spusti se do vodoravnih nadlakti, če ramena to dovolijo.
+Dips_-_Triceps_Version|Triceps Dip|B|sklece na bradlji triceps dipi|Trup naj bo pokončen, komolci ob telesu.;Spuščaj se nadzorovano in zgoraj iztegni komolce.
+Dip_Machine|Chest Dip (Assisted)|A|dipi z pomočjo naprava|Vpiši težo pomoči: manj kilogramov pomeni težjo vajo.;Spuščaj se počasi in ne sesedi ramen.
+Straight-Arm_Dumbbell_Pullover|Pullover (Dumbbell)|W|pulover ročka|Komolca naj bosta rahlo pokrčena in pri miru.;Spusti za glavo do raztega, ledveni del ne sme odleteti s klopi.
+Barbell_Deadlift|Deadlift (Barbell)|W|mrtvi dvig|Drog naj bo nad sredino stopala, tik ob goleni.;Napni hrbet in trup, preden se drog premakne.;Potisni tla stran, boki in ramena se dvigajo hkrati.
+Sumo_Deadlift|Sumo Deadlift (Barbell)|W|sumo mrtvi dvig|Široka stoja, prsti navzven, kolena sledijo prstom.;Prsni koš drži visoko in drog tik ob telesu.
+Romanian_Deadlift|Romanian Deadlift (Barbell)|W|romunski mrtvi dvig rdl zadnja loža|Kolena rahlo pokrči in boke potisni nazaj.;Drog drsi ob stegnih, ustavi se, ko začutiš razteg zadnje lože.
+Stiff-Legged_Dumbbell_Deadlift|Romanian Deadlift (Dumbbell)|W|romunski mrtvi dvig ročke rdl|Ročki vodi tik ob nogah, hrbet ostane raven.;Gib začni z boki, ne z ledvenim delom.
+Trap_Bar_Deadlift|Deadlift (Trap Bar)|W|mrtvi dvig šestkotni drog hex|Stoj na sredini droga in primi na sredini ročajev.;Potisni skozi celo stopalo, prsni koš drži visoko.
+Rack_Pulls|Rack Pull (Barbell)|W|mrtvi dvig iz stojala|Drog nastavi malo pod ali nad koleno.;Hrbet napni pred dvigom, zgoraj se ne nagibaj nazaj.
+Bent_Over_Barbell_Row|Bent Over Row (Barbell)|W|veslanje s palico v predklonu|Predklon približno 45°, hrbet raven.;Drog povleci proti popku in stisni lopatici.
+Reverse_Grip_Bent-Over_Rows|Bent Over Row (Underhand)|W|veslanje podprijem|Podprijem v širini ramen, komolci ob telesu.;Povleci proti spodnjemu delu trebuha.
+One-Arm_Dumbbell_Row|Bent Over One Arm Row (Dumbbell)|W|veslanje z eno roko ročka|Oprij se klopi, hrbet naj bo vzporeden s tlemi.;Komolec vodi proti boku, ne naravnost navzgor.
+Dumbbell_Incline_Row|Chest Supported Row (Dumbbell)|W|veslanje na poševni klopi|S prsmi ostani naslonjen na klop.;Komolce povleci nazaj in lopatici stisni.
+T-Bar_Row_with_Handle|T Bar Row|W|t veslanje|Hrbet raven, kolena rahlo pokrčena.;Povleci k prsim brez zamahovanja s trupom.
+Seated_Cable_Rows|Seated Row (Cable)|W|veslanje sede škripec|Sedi pokončno, ramena spredaj raztegni, a se ne sesedi.;Ročaj povleci proti trebuhu in za trenutek zadrži.
+Leverage_Iso_Row|Seated Row (Machine)|W|veslanje naprava|Prsi ob blazini, ramena stran od ušes.;Povleci s komolci in se počasi vračaj.
+Inverted_Row|Inverted Row (Bodyweight)|B|obrnjeno veslanje|Telo naj bo ravno kot deska.;Prsi povleci do droga, pete ostanejo na tleh.
+Pullups|Pull Up|B|zgibi nadprijem|Začni iz polnega vesa in najprej spusti lopatici.;Brado dvigni nad drog brez zamaha.
+Chin-Up|Chin Up|B|zgibi podprijem|Podprijem v širini ramen.;Komolca povleci ob telo, spuščaj se do iztegnjenih rok.
+Band_Assisted_Pull-Up|Pull Up (Assisted)|A|zgibi s pomočjo naprava elastika|Vpiši težo pomoči: manj kilogramov pomeni težjo vajo.;Uporabi poln obseg giba in miren spust.
+Wide-Grip_Lat_Pulldown|Lat Pulldown (Cable)|W|poteg na prsi škripec hrbet|Rahlo se nagni nazaj in drog povleci na zgornji del prsi.;Vodi s komolci navzdol, ne z zapestji.
+Close-Grip_Front_Lat_Pulldown|Lat Pulldown (Close Grip)|W|poteg na prsi ozki prijem|Povleci na zgornji del prsi, komolci pred telesom.;Zgoraj pusti, da se hrbet raztegne.
+Underhand_Cable_Pulldowns|Lat Pulldown (Underhand)|W|poteg na prsi podprijem|Podprijem v širini ramen, komolci ob telesu.;Ne zibaj se s trupom.
+One_Arm_Lat_Pulldown|Lat Pulldown (Single Arm)|W|poteg enoročno škripec|Povleci komolec proti boku.;Zgoraj podaljšaj gib do polnega raztega.
+Straight-Arm_Pulldown|Straight Arm Pulldown (Cable)|W|poteg z ravnimi rokami|Komolca skoraj iztegnjena, trup rahlo nagnjen.;Drog vodi v loku do stegen.
+Hyperextensions_Back_Extensions|Back Extension|B|hiperekstenzije ledveni del|Blazina naj bo tik pod boki.;Dvigni se do ravne linije telesa, ne čez.
+Good_Morning|Good Morning (Barbell)|W|predklon z drogom|Začni z zelo majhno težo.;Boke potisni nazaj, hrbet ostane raven.
+Barbell_Shrug|Shrug (Barbell)|W|skomigi trapez|Ramena dvigni naravnost navzgor proti ušesom.;Ne kroži z rameni.
+Dumbbell_Shrug|Shrug (Dumbbell)|W|skomigi ročke trapez|Dvigni naravnost navzgor in zgoraj zadrži sekundo.;Spuščaj počasi.
+Barbell_Squat|Squat (Barbell)|W|počep s palico|Drog na zgornjem delu hrbta, trup napet.;Kolena sledijo prstom, spusti se vsaj do vodoravnih stegen, če gibljivost dovoli.;Vstani skozi sredino stopala.
+Front_Barbell_Squat|Front Squat (Barbell)|W|sprednji počep|Drog sloni na sprednjih ramenih, komolci visoko.;Trup naj ostane čim bolj pokončen.
+Goblet_Squat|Goblet Squat (Dumbbell)|W|počep z ročko kettlebell|Utež drži tik ob prsih.;Spusti se med kolena in ohrani pokončen trup.
+Bodyweight_Squat|Squat (Bodyweight)|B|počep brez uteži|Stopala v širini ramen, prsti rahlo navzven.;Pete ostanejo na tleh, kolena sledijo prstom.
+Smith_Machine_Squat|Squat (Smith Machine)|W|počep smith|Stopala postavi malo pred drog.;Spuščaj se nadzorovano in ne zakleni kolen na silo.
+Hack_Squat|Hack Squat (Machine)|W|hack počep naprava|Hrbet in boki ves čas ob blazini.;Spusti se tako globoko, kot lahko brez dviga zadnjice.
+Leg_Press|Leg Press|W|potisk z nogami preša|Stopala v širini bokov na sredini plošče.;Spusti, dokler se medenica ne začne podvijati, potem potisni.
+Barbell_Lunge|Lunge (Barbell)|W|izpadni korak palica|Korak naj bo dovolj dolg, da je sprednja golen skoraj navpična.;Zadnje koleno spusti tik nad tla.
+Dumbbell_Lunges|Lunge (Dumbbell)|W|izpadni korak ročke|Trup pokončen, korak dolg in stabilen.;Odrini se s celim sprednjim stopalom.
+Split_Squat_with_Dumbbells|Bulgarian Split Squat (Dumbbell)|W|bolgarski počep|Zadnjo nogo položi na klop, sprednja nosi težo.;Spuščaj se navpično in ohrani koleno v liniji prstov.
+Dumbbell_Step_Ups|Step Up (Dumbbell)|W|stopanje na klop|Celo stopalo postavi na klop.;Dvigni se s sprednjo nogo, ne z odrivom zadnje.
+Leg_Extensions|Leg Extension (Machine)|W|izteg nog kvadriceps|Os naprave poravnaj s kolenom.;Zgoraj zadrži sekundo in počasi spusti.
+Lying_Leg_Curls|Lying Leg Curl (Machine)|W|upogib nog leže zadnja loža|Boki naj ostanejo pritisnjeni ob klop.;Spuščaj 2–3 sekunde.
+Seated_Leg_Curl|Seated Leg Curl (Machine)|W|upogib nog sede zadnja loža|Blazino nad koleni pritrdi trdno.;Izkoristi celoten obseg giba.
+Barbell_Hip_Thrust|Hip Thrust (Barbell)|W|dvig bokov zadnjica|Lopatici na rob klopi, brado rahlo proti prsim.;Zgoraj stisni zadnjico, goleni naj bosta navpični.
+Barbell_Glute_Bridge|Glute Bridge (Barbell)|W|most zadnjica|Potisni skozi pete in stisni zadnjico.;Ledvenega dela ne preobremeni z usločenjem.
+Butt_Lift_Bridge|Glute Bridge (Bodyweight)|B|most brez uteži zadnjica|Pete blizu zadnjice, medenico podvij.;Zgoraj zadrži sekundo ali dve.
+One-Legged_Cable_Kickback|Glute Kickback (Cable)|W|odnoženje nazaj zadnjica škripec|Trup miren, trebuh napet.;Nogo potisni nazaj z zadnjico, ne s križem.
+Pull_Through|Pull Through (Cable)|W|poteg med nogami škripec|Boke potisni nazaj, roke so samo vrv.;Zgoraj se vzravnaj in stisni zadnjico.
+Thigh_Abductor|Hip Abductor (Machine)|W|odmik nog zunanja stegna|Kolena razpri nadzorovano in zadrži.;Vračaj se počasi.
+Thigh_Adductor|Hip Adductor (Machine)|W|primik nog notranja stegna|Začni v prijetnem raztegu.;Stisni skupaj brez sunka.
+Standing_Calf_Raises|Standing Calf Raise (Machine)|W|meča dvig na prste stoje|Peto spusti pod raven stopnice.;Zgoraj zadrži sekundo na prstih.
+Seated_Calf_Raise|Seated Calf Raise (Machine)|W|meča dvig na prste sede|Poln razteg spodaj, stisk zgoraj.;Ne odbijaj se.
+Calf_Press_On_The_Leg_Press_Machine|Calf Press (Leg Press)|W|meča na preši|Na plošči naj bo samo sprednji del stopal.;Kolena rahlo pokrčena in pri miru.
+Standing_Military_Press|Overhead Press (Barbell)|W|vojaški potisk nad glavo ramena|Stisni zadnjico in trebuh, rebra dol.;Drog gre tik mimo obraza, zgoraj naj bo nad sredino stopal.
+Seated_Barbell_Military_Press|Seated Overhead Press (Barbell)|W|potisk nad glavo sede|Hrbet naslonjen, drog spusti do brade ali ključnic.;Ne usloči križa.
+Dumbbell_Shoulder_Press|Shoulder Press (Dumbbell)|W|potisk nad glavo ročke ramena|Komolca naj bosta malo pred telesom.;Ročki spusti do višine ušes.
+Arnold_Dumbbell_Press|Arnold Press (Dumbbell)|W|arnold potisk ramena|Začni z dlanmi proti sebi in jih med potiskom obrni navzven.;Gib naj bo tekoč in brez zamaha.
+Machine_Shoulder_Military_Press|Shoulder Press (Machine)|W|potisk nad glavo naprava ramena|Ročaja naj bosta približno v višini ramen.;Hrbet ostane ob naslonjalu.
+Side_Lateral_Raise|Lateral Raise (Dumbbell)|W|odročenje stranska ramena|Dvigni do višine ramen, komolec vodi gib.;Teža naj bo tako majhna, da ne zamahuješ.
+Cable_Seated_Lateral_Raise|Lateral Raise (Cable)|W|odročenje škripec stranska ramena|Škripec nastavi nizko, roko vodi vstran.;Napetost drži tudi pri spustu.
+Front_Dumbbell_Raise|Front Raise (Dumbbell)|W|predročenje sprednja ramena|Dvigni do višine oči s skoraj iztegnjeno roko.;Ne nagibaj se nazaj.
+Seated_Bent-Over_Rear_Delt_Raise|Rear Delt Fly (Dumbbell)|W|zadnja ramena odročenje predklon|V predklonu roki odpri vstran, komolca rahlo pokrčena.;Lopatic ne stiskaj premočno, naj delajo zadnja ramena.
+Reverse_Machine_Flyes|Reverse Fly (Machine)|W|zadnja ramena obratni metulj|Prsi ob blazini, ročaja v višini ramen.;Odpri do linije telesa in počasi nazaj.
+Face_Pull|Face Pull (Cable)|W|poteg k obrazu zadnja ramena|Vrv povleci proti čelu in dlani obrni nazaj.;Komolca naj bosta visoko.
+Upright_Barbell_Row|Upright Row (Barbell)|W|poteg pod brado|Prijem naj bo širši od ramen.;Dvigni samo do višine, ki ne draži ramen.
+Barbell_Curl|Bicep Curl (Barbell)|W|upogib komolca biceps palica|Komolca ob telesu in pri miru.;Ne pomagaj si z boki.
+Dumbbell_Bicep_Curl|Bicep Curl (Dumbbell)|W|upogib komolca biceps ročke|Med dvigom dlan obrni navzgor.;Spuščaj do iztegnjenih rok.
+EZ-Bar_Curl|Bicep Curl (EZ Bar)|W|upogib biceps ez palica|Prijem na zunanjih krivinah, zapestja nevtralna.;Nadlakti ostaneta pri miru.
+Standing_Biceps_Cable_Curl|Bicep Curl (Cable)|W|upogib biceps škripec|Stoj blizu škripca, komolca ob telesu.;Zadrži zgoraj in počasi spusti.
+Hammer_Curls|Hammer Curl (Dumbbell)|W|kladivo biceps podlaket|Dlani ves čas gledata druga proti drugi.;Ne zamahuj.
+Cable_Hammer_Curls_-_Rope_Attachment|Hammer Curl (Cable)|W|kladivo vrv škripec|Komolca pritrjena ob telo.;Zgoraj vrv rahlo razpri.
+Incline_Dumbbell_Curl|Incline Curl (Dumbbell)|W|poševna klop biceps|Naklon klopi 45–60°, roki visita navpično.;Komolci naj ne potujejo naprej.
+Preacher_Curl|Preacher Curl (Barbell)|W|scott klop biceps|Nadlakti trdno na blazini.;Spodaj ne pusti, da teža pade.
+Machine_Preacher_Curls|Preacher Curl (Machine)|W|scott naprava biceps|Pazduho nasloni na vrh blazine.;Iztegni skoraj do konca in počasi.
+Concentration_Curls|Concentration Curl (Dumbbell)|W|koncentrirani upogib biceps|Komolec opri na notranjo stran stegna.;Zgoraj stisni biceps.
+Reverse_Barbell_Curl|Reverse Curl (Barbell)|W|upogib nadprijem podlaket|Nadprijem, zapestja ravna.;Uporabi manjšo težo kot pri navadnem upogibu.
+Triceps_Pushdown|Triceps Pushdown (Bar)|W|izteg tricepsa škripec|Komolca ob telesu, premikajo se samo podlahti.;Spodaj popolnoma iztegni.
+Triceps_Pushdown_-_Rope_Attachment|Triceps Pushdown (Rope)|W|izteg tricepsa vrv škripec|Spodaj vrv razpri.;Ramena naj ostanejo spuščena.
+Triceps_Overhead_Extension_with_Rope|Overhead Triceps Extension (Cable)|W|izteg nad glavo triceps vrv|Komolca naj bosta visoko in obrnjena naprej.;Za glavo poišči poln razteg.
+Standing_Dumbbell_Triceps_Extension|Overhead Triceps Extension (Dumbbell)|W|francoski izteg nad glavo|Ročko spusti za glavo, komolca ne uhajata narazen.;Trebuh napet, križ nevtralen.
+EZ-Bar_Skullcrusher|Skullcrusher (EZ Bar)|W|čelni izteg triceps leže|Nadlakti nagni rahlo nazaj.;Drog spusti za čelo in iztegni komolce.
+Close-Grip_Barbell_Bench_Press|Bench Press - Close Grip (Barbell)|W|ozki potisk triceps|Prijem v širini ramen, ne ožje.;Komolca naj ostaneta blizu telesa.
+Tricep_Dumbbell_Kickback|Triceps Kickback (Dumbbell)|W|izteg nazaj triceps|Nadlaket vzporedna s trupom.;Zgoraj roko popolnoma iztegni.
+Bench_Dips|Bench Dip|B|sklece na klopi triceps|Boki tik ob klopi.;Spusti se do pravega kota v komolcu.
+Palms-Up_Barbell_Wrist_Curl_Over_A_Bench|Wrist Curl (Barbell)|W|zapestje podlaket|Podlahti opri na klop.;Premikaj samo zapestje.
+Plank|Plank|D|deska trup|Komolca pod rameni, telo v ravni črti.;Stisni zadnjico in trebuh, dihaj enakomerno.
+Side_Bridge|Side Plank|D|stranska deska trup|Komolec pod ramo, boki visoko.;Zadrži na vsaki strani enako dolgo.
+Hanging_Leg_Raise|Hanging Leg Raise|B|dvig nog v vesi trebuh|Medenico zavihaj navzgor, ne dviguj samo nog.;Brez guganja.
+Knee_Hip_Raise_On_Parallel_Bars|Knee Raise (Captain's Chair)|B|dvig kolen trebuh|Križ pritisni ob naslon.;Kolena povleci proti prsim in počasi spusti.
+Cable_Crunch|Cable Crunch|W|trebušnjaki škripec|Kleče zvij trup, boki so pri miru.;Komolca vodi proti stegnom.
+Crunches|Crunch|B|trebušnjaki|Ledveni del ostane na tleh.;Dvigni samo lopatici in izdihni.
+Sit-Up|Sit Up|B|trebušnjaki dvig trupa|Kolena pokrčena, brez vlečenja za vrat.;Spuščaj se počasi.
+Reverse_Crunch|Reverse Crunch|B|obrnjeni trebušnjaki|Kolena povleci k prsim in dvigni medenico.;Noge spuščaj počasi.
+Russian_Twist|Russian Twist|B|ruski obrat trebuh stranski|Obračaj cel trup, ne samo rok.;Hrbet naj ostane raven.
+Ab_Roller|Ab Wheel|B|kolo za trebuh|Medenico podvij in ne usloči križa.;Kotali samo do točke, kjer trup še drži.
+Dead_Bug|Dead Bug|B|mrtvi hrošč trup|Križ ves čas pritisnjen ob tla.;Iztegni nasprotno roko in nogo ter izdihni.
+Air_Bike|Bicycle Crunch|B|kolo trebušnjaki|Komolec vodi proti nasprotnemu kolenu.;Gib naj bo počasen in poln.
+Pallof_Press|Pallof Press (Cable)|W|proti rotaciji trup|Stoj bočno na škripec in roki iztegni predse.;Ne dovoli, da te kabel zavrti.
+Ab_Crunch_Machine|Ab Crunch (Machine)|W|trebušnjaki naprava|Zvij prsni koš proti medenici.;Ne vleci z rokami.
+One-Arm_Kettlebell_Swings|Kettlebell Swing|W|zamah z ročko kettlebell|Gib prihaja iz bokov, ne iz rok.;Zgoraj se vzravnaj in stisni zadnjico.
+Power_Clean|Power Clean (Barbell)|W|nalog olimpijski dvig|Drog tik ob telesu, eksplozivno iztegni boke.;Komolce hitro potisni pod drog.
+Burpees|Burpee|R|vojaški poskoki|Pristani mehko in ohrani napet trup.;Tempo naj bo tak, da ga zdržiš celo serijo.
+Mountain_Climbers|Mountain Climber|D|plezalec trup kondicija|Ramena nad zapestji, boki nizko.;Kolena izmenično povleci k prsim.
+Rope_Jumping|Jump Rope|D|kolebnica|Skači nizko, vrv vrti iz zapestij.;Pristajaj na sprednjem delu stopal.
+Running_Treadmill|Running (Treadmill)|C|tek tekaška steza|Naklon 1 % približno posnema tek zunaj.;Tempo prilagodi tako, da ga držiš enakomerno.
+Running_Outdoor|Running|C|tek zunaj|Začni počasi in tempo stopnjuj.
+Walking_Outdoor|Walking|C|hoja sprehod|Hodi sproščeno in v enakomernem tempu.
+Bicycling_Stationary|Cycling (Indoor)|C|sobno kolo|Sedež nastavi tako, da je koleno spodaj rahlo pokrčeno.
+Bicycling|Cycling|C|kolo kolesarjenje|Ohranjaj enakomerno kadenco.
+Elliptical_Trainer|Elliptical Machine|C|eliptični trenažer|Stopala naj ostanejo na ploščah, trup pokončen.
+Rowing_Stationary|Rowing (Machine)|C|veslanje ergometer|Najprej noge, potem trup, na koncu roke.;Nazaj v obratnem vrstnem redu.
+Stairmaster|Stair Machine|C|stopnice stairmaster|Ne naslanjaj se na ročaje.
