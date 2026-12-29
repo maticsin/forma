@@ -19,11 +19,13 @@ npm run build    # rezultat v dist/
 npm run preview  # pregled zgrajene različice, http://localhost:5198
 ```
 
+Aplikacija je objavljena na <https://maticsin.github.io/forma/>. Novo različico objavi `npm run objavi`: požene teste, zgradi aplikacijo in vsebino `dist/` pošlje na vejo `gh-pages`. Nameščena aplikacija se posodobi sama, ko jo odpreš s povezavo.
+
 Mapa `dist/` je navadna statična stran in deluje tudi v podmapi (npr. GitHub Pages). Kamera in delovanje brez interneta zahtevata HTTPS ali `localhost`.
 
 ## Namestitev na iPhone
 
-1. Odpri naslov strani v Safariju.
+1. V Safariju odpri <https://maticsin.github.io/forma/>.
 2. Deli → Dodaj na začetni zaslon.
 3. Aplikacijo odpiraj z ikone. Safari in nameščena aplikacija imata ločene podatke.
 
