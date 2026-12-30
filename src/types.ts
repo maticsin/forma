@@ -51,4 +51,5 @@ export interface Profile {
 export interface Settings {
   theme: 'auto' | 'light' | 'dark'; rest: number; warmRest: number; autoRest: boolean; sound: boolean; awake: boolean
   bar: number; plates: number[]; checkin: boolean; water: boolean; cup: number; onboarded: boolean; lastBackup?: number; /** opomnik za kopijo je odložen do */ snooze?: number
+  /** začetek uporabe */ since?: number; /** do katere stopnje je že vprašala za mnenje */ asked?: number
 }

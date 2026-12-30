@@ -10,6 +10,7 @@ import { back, go, toast } from '../lib/store'
 import type { Goals, Profile } from '../types'
 import { Avatar, Icon, IconBtn, NumIn, Seg, Sheet } from '../ui/kit'
 import { ExerciseSheet } from './exercise'
+import { FeedbackSheet } from './feedback'
 import { WeightSheet } from './today'
 
 /** Meritve teže po dnevih in predlog novega izračuna, če se je teža opazno spremenila. */
@@ -20,7 +21,7 @@ export function useDrift() {
 }
 export function ProfilePage() {
   const { p, goals, w, drift } = useDrift(), s = useKV('settings'), lib = useLib(), today = dayKey()
-  const [sh, setSh] = useState<'me' | 'plan' | 'goals' | 'kg' | 'target'>(), [ex, setEx] = useState<string>(), close = () => setSh(undefined)
+  const [sh, setSh] = useState<'me' | 'fb' | 'plan' | 'goals' | 'kg' | 'target'>(), [ex, setEx] = useState<string>(), close = () => setSh(undefined)
   if (p === undefined || !goals || !w || !s) return <div className="page" />
   const ws = lib.workouts, last = w.at(-1), age = ageOf(p ?? {}), gap = last && goals.weight ? last.v - goals.weight : undefined
   const facts = [age !== undefined && pl(age, 'leto', 'leti', 'leta', 'let'), p?.height && `${num(p.height)} cm`].filter(Boolean).join(' · ')
@@ -42,10 +43,11 @@ export function ProfilePage() {
       {lifts.length > 0 && <div className="list" style={{ marginTop: 12 }}>{lifts.map(l => <button key={l.id} className="row" onClick={() => setEx(l.id)}><Icon n="trophy" s /><span className="g"><span className="t1">{lib.get(l.id)?.n}</span><span className="t2">{num(l.r!.w, 2)} kg × {l.r!.r}, {relDay(l.r!.day).toLowerCase()}</span></span><span className="r"><b className="n">{num(l.r!.v, 0)} kg</b><span className="t2">ocenjen 1RM</span></span></button>)}</div>}</>
       : <p className="card empty" style={{ marginTop: 0 }}>Po prvem treningu se tu pokažejo povzetek in najboljši rekordi.</p>}
 
-    <div className="sec"><h2>Podatki</h2></div><div className="list">{row('Shrani varnostno kopijo', s.lastBackup ? relDay(dayKey(s.lastBackup)) : 'Še nikoli', () => void backupNow(today))}{row('Nastavitve', '', () => go('nastavitve'))}</div>
+    <div className="sec"><h2>Podatki</h2></div><div className="list">{row('Shrani varnostno kopijo', s.lastBackup ? relDay(dayKey(s.lastBackup)) : 'Še nikoli', () => void backupNow(today))}{row('Povej mnenje o aplikaciji', '', () => setSh('fb'))}{row('Nastavitve', '', () => go('nastavitve'))}</div>
     <p className="small mute" style={{ margin: '10px 2px' }}>Profil je shranjen samo v tem telefonu in je del varnostne kopije.</p>
 
     {sh === 'me' && <MeSheet p={p ?? {}} onClose={close} />}
+    {sh === 'fb' && <FeedbackSheet onClose={close} />}
     {sh === 'kg' && <WeightSheet day={today} init={last?.v} onClose={close} />}
     {sh === 'target' && <TargetSheet v={goals.weight} onClose={close} />}
     {sh === 'goals' && <GoalsSheet g={goals} cup={s.cup} onClose={close} />}

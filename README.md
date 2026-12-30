@@ -33,6 +33,12 @@ Podatki so samo v telefonu, zato občasno naredi varnostno kopijo: Profil → Sh
 
 Omejitve spletne aplikacije na iPhonu: ne bere Apple Zdravja in ne opozori na konec počitka, kadar je zaslon zaklenjen (zato med treningom ostane prižgan).
 
+## Preizkus z drugimi
+
+Predstavitvena stran z navodili je `predstavitev.html`, objavljena na <https://maticsin.github.io/forma/predstavitev.html>. Mnenje uporabnik odda v aplikaciji (Profil → Povej mnenje o aplikaciji): Forma sestavi besedilo, pošlje pa ga uporabnik sam prek menija za deljenje. Na to ga spomni po enem in po štirih tednih. Strežnika in merjenja obiska ni.
+
+Posnetke na strani obnovi `node scripts/posnetki.mjs <začasna mapa>`, ko teče `npm run dev` (potrebuje Google Chrome in `cwebp`).
+
 ## Zgradba
 
 | Mapa | Vsebina |

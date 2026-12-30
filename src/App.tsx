@@ -34,6 +34,8 @@ export function App() {
   const load = () => { setErr(false); fetch(import.meta.env.BASE_URL + 'data/exercises.json').then(r => (r.ok ? r.json() : Promise.reject())).then(setBase, () => setErr(true)) }
   useEffect(load, [])
   useEffect(() => { void navigator.storage?.persist?.() }, [])
+  const fresh = !!settings?.onboarded && !settings.since
+  useEffect(() => { if (fresh) void patchKV('settings', { since: Date.now() }) }, [fresh])
   const theme = settings?.theme ?? 'auto'
   useEffect(() => {
     const q = matchMedia('(prefers-color-scheme: dark)'), f = () => { const d = theme === 'dark' || (theme === 'auto' && q.matches); document.documentElement.dataset.theme = d ? 'dark' : 'light'; document.querySelector('meta[name=theme-color]')?.setAttribute('content', d ? '#0e1012' : '#eceef0') }

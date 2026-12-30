@@ -12,6 +12,8 @@ import { startTemplate, startWorkout } from '../lib/workout'
 import type { Day, Template, Workout } from '../types'
 import { Barbell, MacroCols } from '../ui/barbell'
 import { Avatar, Icon, NumIn, Sheet, TextSheet } from '../ui/kit'
+import { askStage } from '../lib/feedback'
+import { FeedbackCard } from './feedback'
 import { Water } from './food'
 import { useDrift } from './profile'
 
@@ -42,7 +44,7 @@ export function TodayPage({ day = dayKey() }: { day?: string }) {
       : !done.length && (day === today ? nxt ? <div className="card" style={{ marginTop: 0 }}><p className="b">{nxt.name}</p><p className="t2" style={{ marginBottom: 12 }}>{nxt.items.map(i => lib.get(i.ex)?.n.replace(/ \(.*/, '')).join(', ')}</p><div className="cols"><button className="btn" onClick={() => startTemplate(nxt, lib.workouts)}>Začni</button><button className="btn sec2" style={{ flex: '0 0 auto', width: 'auto' }} onClick={() => go('trening')}>Izberi drugega</button></div></div>
         : <div className="card empty" style={{ marginTop: 0 }}>Izberi pripravljen program ali sestavi svojo predlogo.<button className="btn" onClick={() => go('trening')}>Odpri treninge</button></div> : <p className="mute small" style={{ margin: '0 2px' }}>Ta dan ni treninga.</p>)}
 
-    {day === today && !a && backupDue(s, lib.workouts.length) && <div className="card"><p className="b">Shrani varnostno kopijo</p><p className="t2" style={{ marginBottom: 12 }}>{s.lastBackup ? `Zadnja kopija: ${relDay(dayKey(s.lastBackup)).toLowerCase()}.` : 'Kopije še nimaš.'} Podatki so samo v tem telefonu.</p><div className="cols"><button className="btn" onClick={() => void backupNow(today)}>Shrani</button><button className="btn sec2" onClick={() => void patchKV('settings', { snooze: Date.now() + 7 * 864e5 })}>Pozneje</button></div></div>}
+    {day === today && !a && (backupDue(s, lib.workouts.length) ? <div className="card"><p className="b">Shrani varnostno kopijo</p><p className="t2" style={{ marginBottom: 12 }}>{s.lastBackup ? `Zadnja kopija: ${relDay(dayKey(s.lastBackup)).toLowerCase()}.` : 'Kopije še nimaš.'} Podatki so samo v tem telefonu.</p><div className="cols"><button className="btn" onClick={() => void backupNow(today)}>Shrani</button><button className="btn sec2" onClick={() => void patchKV('settings', { snooze: Date.now() + 7 * 864e5 })}>Pozneje</button></div></div> : askStage(s.since) > (s.asked ?? 0) && <FeedbackCard since={s.since} />)}
 
     <div className="sec"><h2>Telo</h2></div>
     <button className="card row" onClick={() => setKg(true)}><span className="g"><span className="t1">Telesna teža</span><span className="t2">{w0 ? relDay(w0.day) : 'Še ni meritve'}</span></span>{w0 && <b className="n" style={{ fontSize: 20 }}>{num(w0.v)} kg</b>}<Icon n="plus" s /></button>

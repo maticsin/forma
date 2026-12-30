@@ -14,7 +14,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url)
   if (e.request.method !== 'GET') return
   if (u.origin === location.origin) {
-    if (e.request.mode === 'navigate') { e.respondWith(caches.open(CORE).then(c => c.match('./', { ignoreVary: true })).then(r => r ?? fetch(e.request))); return }
+    if (e.request.mode === 'navigate' && /\/(index\.html)?$/.test(u.pathname)) { e.respondWith(caches.open(CORE).then(c => c.match('./', { ignoreVary: true })).then(r => r ?? fetch(e.request))); return }
     e.respondWith(caches.match(e.request, { ignoreSearch: true, ignoreVary: true }).then(r => r ?? fetch(e.request)))
   }
 })

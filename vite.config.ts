@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -15,10 +16,13 @@ function offline(): Plugin {
       walk(out)
       const list = files.filter(f => f !== 'sw.js' && !f.startsWith('.')).sort(), h = createHash('sha256')
       for (const f of list) h.update(f).update(readFileSync(join(out, f)))
-      const core = ['./', ...list.filter(f => f !== 'index.html')]
+      /* predstavitvena stran ni del aplikacije, zato je telefon ne shrani */
+      const core = ['./', ...list.filter(f => f !== 'index.html' && !f.includes('predstavitev'))]
       const sw = readFileSync(join(import.meta.dirname, 'src/sw.js'), 'utf8')
       writeFileSync(join(out, 'sw.js'), sw.replace('__VERSION__', h.digest('hex').slice(0, 12)).replace("'__CORE__'", JSON.stringify(core)))
     },
   }
 }
-export default defineConfig({ base: './', plugins: [react(), offline()], server: { port: 5199 }, preview: { port: 5198 }, build: { target: 'es2022', assetsInlineLimit: 0 } })
+/** Oznaka različice, da je iz mnenja jasno, na katero se nanaša. */
+const build = (() => { try { return execSync('git rev-parse --short HEAD', { cwd: import.meta.dirname }).toString().trim() } catch { return 'lokalna' } })()
+export default defineConfig({ base: './', define: { __BUILD__: JSON.stringify(build) }, plugins: [react(), offline()], server: { port: 5199 }, preview: { port: 5198 }, build: { rolldownOptions: { input: ['index.html', 'predstavitev.html'] }, target: 'es2022', assetsInlineLimit: 0 } })
